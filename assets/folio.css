@@ -131,3 +131,13 @@ body:has(#portal:not(.in-floor)) #overview{display:none}
 @keyframes mountain-mist{from{transform:translateX(-18%) scaleX(.85);opacity:.4}to{transform:translateX(22%) scaleX(1.2);opacity:.9}}
 @keyframes folio-number{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.folio-air .loose-leaf{display:none}}
+
+/* Keep the landscape and page turn as the main movement. */
+#folioIndex{letter-spacing:.18em;font:15px/1.6 var(--folio-serif,"Songti SC",SimSun,serif)}
+#folioTitle{letter-spacing:.06em;font-weight:400}
+#beginStudy{border-radius:7px;padding:13px 23px}
+#beginStudy::after{content:none}
+#portal:not(.in-floor) #directory{border-radius:10px;box-shadow:0 5px 20px #11352c10}
+#portal:not(.in-floor) .floor-link.preview{background:#e7ecdf;border-color:transparent}
+#portal:not(.in-floor) .floor-link::after{content:none}
+.folio-guide{border-radius:9px;background:#faf7ebc9}

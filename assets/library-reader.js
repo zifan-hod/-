@@ -226,7 +226,7 @@
     }));
     $('bookCount').textContent=books.length?'· '+books.length+' 本':'';
     $('libraryEmpty').hidden=!!visible.length;
-    $('libraryEmpty').querySelector('h2').textContent=query||format?'没有匹配的书。':'给自己留一处阅读的地方。';
+    $('libraryEmpty').querySelector('h2').textContent=query||format?'没有匹配的书。':'书架还是空的';
     $('libraryEmpty').querySelector('p').textContent=query||format?'试试其他书名，或切换为全部格式。':emptyDescription;
   }
   async function refresh(){

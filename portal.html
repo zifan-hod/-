@@ -9,8 +9,8 @@
   <script src="assets/reminder-preferences.js?v=p5d-1" defer></script>
   <script src="assets/reminder-coordinator.js?v=p5d-1" defer></script>
   <link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/library-portal.css?v=folio-1">
-  <script src="assets/portal-routes.js?v=p4a-1" defer></script><script src="assets/folio.js?v=motion-3" defer></script><script src="assets/library-portal.js?v=motion-3" defer></script>
-<link rel="stylesheet" href="assets/folio.css?v=motion-3">
+  <script src="assets/portal-routes.js?v=p4a-1" defer></script><script src="assets/folio.js?v=motion-4" defer></script><script src="assets/library-portal.js?v=motion-4" defer></script>
+<link rel="stylesheet" href="assets/folio.css?v=motion-4">
 </head>
 <body>
   <header class="portal-header"><a href="#/" class="portal-brand" aria-label="知了，返回图书馆首页"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8Q10 7 16 13Q22 7 30 8V24Q21 23 16 28Q11 23 2 24ZM16 13V28M6 4Q12 4 16 9Q20 4 26 4M6 13L12 15M6 18L12 20M26 13L20 15M26 18L20 20"/></svg>知了 <small>ZHILIAO</small></a><span class="portal-edition">数字图书馆</span><button id="overview" type="button">图书馆首页 ↗</button></header>
@@ -19,11 +19,11 @@
       <canvas id="folioArt" aria-hidden="true"></canvas>
       <section class="folio-copy">
         <p id="folioIndex"></p>
-        <h1 id="folioTitle">从一页开始</h1>
+        <h1 id="folioTitle">学习中心</h1>
         <p id="folioLine"></p>
         <button id="beginStudy">进入学习中心　↗</button>
       </section>
-      <div class="folio-guide"><button id="folioPrev" aria-label="上一层预览">←</button><span>滚动换景</span><button id="folioNext" aria-label="下一层预览">→</button></div>
+      <div class="folio-guide"><button id="folioPrev" aria-label="上一层预览">←</button><span>滚轮切换</span><button id="folioNext" aria-label="下一层预览">→</button></div>
     </div></div>
     <aside class="floor-directory" id="directory" aria-label="五层功能目录"><div class="directory-heading"><span>馆内目录</span><button id="directoryToggle" type="button" aria-expanded="true" aria-controls="floorLinks" aria-label="收起楼层目录">−</button></div><nav id="floorLinks" aria-label="选择楼层"></nav></aside>
     <section id="floorHost" class="floor-host" hidden aria-label="楼层内容">

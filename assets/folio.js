@@ -4,11 +4,11 @@ window.createFolio = (canvas, floors) => {
   const ctx = canvas.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const spreads = [
-    ['从一页开始','选一门课，把今天的学习排进计划。','#b6d7cb','#204e46','#eaa04e'],
-    ['试着解一道题','动手写下答案，再回看每一步。','#f1d5a5','#875739','#e87843'],
-    ['知识自有脉络','沿着先修关系，找到相连的知识点。','#bdd4e4','#28516b','#f4ab65'],
-    ['读到心动处','打开书架，留下一段摘录和自己的想法。','#ebc6b6','#785056','#e77854'],
-    ['回望来时路','在学习档案里，回放自己的知识记忆。','#cecbe2','#434364','#efad68']
+    ['学习中心','查看课程进度，安排今天的学习。','#b6d7cb','#204e46','#eaa04e'],
+    ['题库中心','按知识点选题，也可以从上次的错题开始。','#f1d5a5','#875739','#e87843'],
+    ['知识图谱','选一个知识点，看看要先学什么。','#bdd4e4','#28516b','#f4ab65'],
+    ['人文阅读','接着上次的位置读，或导入一本新书。','#ebc6b6','#785056','#e77854'],
+    ['个人空间','查看学习记录、阅读时长和复习情况。','#cecbe2','#434364','#efad68']
   ];
   let index=0, position=0, x=0,y=0,tx=0,ty=0, paused=false,frame=0,w,h,portrait;
   const copy=document.querySelector('.folio-copy');
@@ -18,7 +18,7 @@ window.createFolio = (canvas, floors) => {
   air.setAttribute('aria-hidden','true');
   canvas.after(air);
   // One reusable set of paper leaves. Each spread sends them along a new arc.
-  const pages=Array.from({length:7},(_,i)=>{
+  const pages=Array.from({length:3},(_,i)=>{
     const page=document.createElement('b');
     page.className='loose-leaf';
     page.style.setProperty('--leaf-width',(12+i%3*5)+'px');
@@ -33,7 +33,7 @@ window.createFolio = (canvas, floors) => {
     const scale=Math.min(air.clientWidth,air.clientHeight);
     const side=n%2?-1:1;
     pages.forEach((page,i)=>{
-      const dx=side*(i-3)*scale*.105,dy=scale*(.23+.055*(i%4));
+      const dx=side*(i-1)*scale*.105,dy=scale*(.23+.055*(i%4));
       flight.push(page.animate([
         {transform:'translate(0,0) rotate(0) scale(.2)',opacity:0},
         {transform:'translate('+dx*.32+'px,'+(-dy*.63)+'px) rotate('+side*50+'deg) scale(1)',opacity:.95,offset:.36},
@@ -49,7 +49,7 @@ window.createFolio = (canvas, floors) => {
     bird.style.cssText='left:'+left+'%;top:'+top+'%;scale:'+scale+';--beat:-'+left/20+'s';
     flock.append(bird);
   }
-  for(let i=0;i<14;i++){
+  for(let i=0;i<5;i++){
     const seed=document.createElement('i');
     seed.style.cssText='left:'+(16+i*29%72)+'%;top:'+(42+i*11%38)+'%;--drift:'+(i%2?1:-1)*(15+i*3)+'px;animation-delay:-'+i*.83+'s;animation-duration:'+(5+i%5)+'s';
     air.append(seed);
@@ -64,10 +64,10 @@ window.createFolio = (canvas, floors) => {
     const changed=n!==index;
     index=n;
     if(changed)turnLeaves(n);
-    $('folioIndex').textContent='0'+(n+1)+'  /  05　 '+floors[n].name;
+    $('folioIndex').textContent=['一层','二层','三层','四层','五层'][n];
     $('folioTitle').textContent=spreads[n][0];
     $('folioLine').textContent=spreads[n][1];
-    $('beginStudy').textContent='进入'+floors[n].name+'　↗';
+    $('beginStudy').textContent=['查看课程','去选题','查看图谱','打开书架','查看档案'][n]+'　→';
     document.querySelectorAll('#floorLinks a').forEach((el,i)=>el.classList.toggle('preview',i===n));
     if(changed)copyMotion?.cancel();
     if(changed&&!reduced.matches&&!paused)copyMotion=copy.animate?.([{opacity:.35,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:320});
@@ -169,7 +169,7 @@ window.createFolio = (canvas, floors) => {
   }
   new ResizeObserver(resize).observe(canvas);
   reduced.addEventListener('change',request);
-  resize();show(0);turnLeaves(0);
+  resize();show(0);
   return {
     get current(){return index+1},
     overview(){show(index)},

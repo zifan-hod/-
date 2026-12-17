@@ -33,10 +33,10 @@
     return buildingAPI;
   }
   $('beginStudy').onclick=()=>navigate(buildingAPI?.current || 1);
-  function getWorkspace(view){return load(workspace,'index.html?portal=embedded&v=motion-3#/'+view,async win=>{
+  function getWorkspace(view){return load(workspace,'index.html?portal=embedded&v=motion-4#/'+view,async win=>{
     await waitFor(()=>{if(win.ZhiliaoWorkspace?.failed())throw Error(win.ZhiliaoWorkspace.failureMessage());return win.ZhiliaoWorkspace?.ready()});workspaceAPI=win.ZhiliaoWorkspace;
   });}
-  function getReading(){return load(reading,'library.html?v=motion-3',async win=>{
+  function getReading(){return load(reading,'library.html?v=motion-4',async win=>{
     await waitFor(()=>win.ZhiliaoLibrary?.ready());
   });}
   function tools(open){

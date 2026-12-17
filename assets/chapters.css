@@ -262,3 +262,22 @@ body .library-shell {width:min(100%,1440px);margin:auto;padding:clamp(12px,2.2vw
  #practiceRecordList article:nth-child(3n+2){animation-delay:55ms}
  #practiceRecordList article:nth-child(3n){animation-delay:105ms}
 }
+
+/* Compact titles leave the first row of real content visible. */
+#app .page :is(.study-heading,.workspace-heading,.editorial-heading,.settings-heading,.notes-heading),
+body .library-shell .library-heading,#page-bank #practiceWorkspace>header{
+  background:transparent;border:0;border-bottom:1px solid var(--chapter-line);
+  border-radius:0;padding:10px 0 18px;margin-bottom:16px;animation:none
+}
+#app .page :is(.study-heading,.workspace-heading,.editorial-heading,.settings-heading,.notes-heading)::before,
+body .library-shell .library-heading::before{content:none}
+#app .page :is(.study-heading,.workspace-heading,.editorial-heading,.settings-heading,.notes-heading) h1,
+body .library-shell .library-heading h1,#page-bank #practiceWorkspace>header h2{
+  font:500 clamp(23px,2vw,31px)/1.4 var(--chapter-face);letter-spacing:.025em;margin:0
+}
+#app .page :is(.workspace-heading,.settings-heading,.notes-heading)>p:last-child,
+#practiceWorkspace>header p:last-child{margin-top:6px;font-size:13px}
+body .library-shell .library-mark{position:static;font-size:20px;padding:3px}
+#app #page-bank #practiceWorkspace>header{background:none}
+#app #page-history .archive-ratios{background:var(--chapter-paper)}
+#app .page :is(.study-course-row,.archive-trend,.growth-report,.archive-journal,.practice-record-row){border-radius:10px}

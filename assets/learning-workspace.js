@@ -8,7 +8,7 @@
   const summary=document.createElement('summary');summary.textContent='原学习资料、路径自评与实验入口（自评不计入知识掌握）';legacy.append(summary);
   for(const child of Array.from(page.children))legacy.append(child);
   const host=document.createElement('section');host.id='learningWorkspace';host.className='learning-workspace';host.innerHTML=`
-    <header class="study-heading"><p class="study-eyebrow">01 / A PLACE TO LEARN</p><h1>让每一次理解，有迹可循。</h1><p>从一个知识点开始，把计划变成真正发生的学习。</p></header>
+    <header class="study-heading"><h1>课程与计划</h1></header>
     <div class="study-sync"><span id="studyScope">正在读取个人学习空间…</span><button id="studyReload" type="button">重新读取</button><button id="studyRetry" type="button" hidden>重试待确认操作</button></div>
     <p id="studyMessage" role="status" aria-live="polite"></p>
     <section id="studyOverview"><div class="study-section-title"><h2>我的课程</h2><label>学科 <select id="studySubject"><option value="">全部学科</option></select></label></div><div id="studyCourses" class="study-course-list"></div><p class="study-footnote">学习完成与练习评估分开呈现。短课提供概念介绍与动手检查。JavaScript 与系统导读仍在下方原资料区；原自评记录原样保留，新学习历史从本次操作开始。</p>

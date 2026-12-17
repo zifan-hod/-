@@ -476,7 +476,7 @@
 <link rel="stylesheet" href="assets/growth-report.css?v=p4e-effect-1">
 <link rel="stylesheet" href="assets/personal-archive.css?v=memory-1">
 <link rel="stylesheet" href="assets/memory-space.css?v=memory-2">
-<link rel="stylesheet" href="assets/chapters.css?v=motion-3">
+<link rel="stylesheet" href="assets/chapters.css?v=motion-4">
 </head>
 <body>
 
@@ -647,7 +647,7 @@
 
       <!-- 实验任务解析 -->
       <div class="page" id="page-experiment">
-        <div class="workspace-heading"><span class="section-label">01 / UNDERSTAND THE TASK</span><h1>理解实验要求</h1><p>把题目拆解成清晰的目标和步骤，再开始编写代码。</p></div>
+        <div class="workspace-heading"><h1>实验任务</h1></div>
         <div class="workspace-grid"><div>
         <div class="card">
           <div class="card-title">从题目开始</div><p class="experiment-intro">填写实验要求，梳理目标与实现步骤。</p>
@@ -679,7 +679,7 @@
 
       <!-- 代码诊断 -->
       <div class="page" id="page-diagnose">
-        <div class="workspace-heading"><h1>代码诊断</h1><p>发现代码中的问题，理解原因，再动手修复。</p></div>
+        <div class="workspace-heading"><h1>代码诊断</h1><p>粘贴代码，查看错误位置和修改建议。</p></div>
         <div class="workspace-grid"><div>
         <div class="card">
           <div class="card-title">粘贴代码进行诊断</div>
@@ -706,8 +706,8 @@
       <!-- 错误知识学习 -->
       <div class="page" id="page-debug"><iframe id="debugWorkspace" title="编译与内存调试工作区" data-src="debug-lab.html?embedded=1&v=chapters-1"></iframe></div>
       <div class="page" id="page-knowledge">
-<header class="editorial-heading"><span class="section-label">03 / KNOWLEDGE</span><h1>把错误，变成理解。</h1><p>从诊断中回看知识点，读懂原因与代码示例。</p></header>
-        <section class="knowledge-explorer" aria-labelledby="graphTitle"><div class="explorer-heading"><div><span class="section-label">KNOWLEDGE CONNECTIONS</span><h2 id="graphTitle">知识图谱</h2><p>选择节点查看详情；连线由先修知识指向后续知识。</p></div><button class="btn btn-outline" id="graphReplay">重播关系图</button></div><p class="graph-legend">实心 · 已较熟练　描边 · 当前关联　学习完成与练习评估分开记录</p><div class="graph-scroll"><div id="knowledgeMap" class="knowledge-map"></div></div><p id="graphStatus" role="status">正在读取知识关系…</p></section>
+<header class="editorial-heading"><h1>知识点与先修关系</h1></header>
+        <section class="knowledge-explorer" aria-labelledby="graphTitle"><div class="explorer-heading"><div><h2 id="graphTitle">知识图谱</h2><p>选择节点查看详情；连线由先修知识指向后续知识。</p></div><button class="btn btn-outline" id="graphReplay">重播关系图</button></div><p class="graph-legend">实心 · 已较熟练　描边 · 当前关联　学习完成与练习评估分开记录</p><div class="graph-scroll"><div id="knowledgeMap" class="knowledge-map"></div></div><p id="graphStatus" role="status">正在读取知识关系…</p></section>
         <div class="card">
           <div class="card-title">常见错误知识点</div>
           <p style="color:var(--ink-2);font-size:14px;margin-bottom:16px;">查看历史诊断中的错误、原因和示例。</p>
@@ -717,10 +717,10 @@
 
       <!-- 针对性练习 -->
       <div class="page" id="page-practice">
-        <div class="workspace-heading practice-heading"><span class="section-label">02 / PRACTICE</span><h1>针对性练习</h1><p class="practice-intro">从诊断中发现问题，通过练习把理解变成自己的能力。</p></div>
+        <div class="workspace-heading practice-heading"><h1>针对性练习</h1><p class="practice-intro">根据诊断结果选题，或自行选择知识点。</p></div>
         <div class="card guided-card" style="background:linear-gradient(135deg,var(--navy-800),var(--navy-600));color:#fff;border:none;">
           <div class="card-title" style="color:#fff;">三阶段引导式学习</div>
-          <p style="font-size:13.5px;color:rgba(255,255,255,.82);margin-bottom:16px;">不直接给答案，而是通过「思路描述 → 步骤组装 → 费曼讲解」三步引导你真正理解题目，而不是照抄答案。</p>
+          <p style="font-size:13.5px;color:rgba(255,255,255,.82);margin-bottom:16px;">先写思路，再排列解题步骤，最后用自己的话讲一遍。</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <select class="select" id="guidedSelect" style="flex:1;min-width:200px;border:none;background:rgba(255,255,255,.12);color:#fff;"></select>
             <button class="btn" id="guidedStartBtn" style="background:#fff;color:var(--navy-600);">开始引导学习</button>
@@ -758,7 +758,7 @@
 
       <!-- 题库中心 -->
       <div class="page" id="page-bank">
-<header class="editorial-heading"><span class="section-label">02 / PROBLEM COLLECTION</span><h1>带着问题去练习。</h1><p>站内练习与外部题目索引，找到适合自己的下一题。</p></header>
+<header class="editorial-heading"><h1>错题本与外部题库</h1></header>
         <section class="card"><div class="card-title">站内题库与错题本</div>
           <button class="btn" id="bankPractice">选择站内题作答</button>
           <button class="btn btn-outline" id="bankMistakes">查看错题本</button>
@@ -789,7 +789,7 @@
       </div>
 
       <div class="page" id="page-settings">
-        <div class="settings-heading"><span class="section-label">PREFERENCES</span><h1>设置</h1><p>选择适合你学习环境的显示方式，设置会保存在当前浏览器。</p></div>
+        <div class="settings-heading"><h1>设置</h1><p>选择适合你学习环境的显示方式，设置会保存在当前浏览器。</p></div>
         <section class="appearance-section" aria-labelledby="appearanceTitle"><h2 id="appearanceTitle">主题</h2><p>跟随系统会自动适应设备的外观设置。</p><div class="theme-options" role="radiogroup" aria-label="选择主题">
           <label class="theme-choice"><input type="radio" name="theme" value="light"><span class="theme-preview preview-light" aria-hidden="true"><i></i><b></b><b></b></span><span>亮色</span></label>
           <label class="theme-choice"><input type="radio" name="theme" value="dark"><span class="theme-preview preview-dark" aria-hidden="true"><i></i><b></b><b></b></span><span>暗色</span></label>
@@ -843,7 +843,7 @@
       <div class="page" id="page-history">
         <button type="button" id="historyReload" class="btn btn-outline">重新读取记录</button>
         <button type="button" id="historyExportLocal" class="btn btn-outline" hidden>导出本机作答备份</button>
-<header class="editorial-heading"><span class="section-label">05 / LEARNING JOURNAL</span><h1>每一次理解，都有迹可循。</h1><p>回看自己的学习过程，发现问题，也记录进步。</p></header>
+<header class="editorial-heading"><h1>学习档案</h1></header>
         <section id="personalArchive" aria-label="个人学习档案"></section>
         <p id="historyDataStatus" role="status"></p><section class="history-overview"><h2>学习时间线</h2><p>按时间查看诊断与练习；记录缺失时不会补造数据。</p><div id="historyTimeline" aria-live="polite"></div></section><section class="history-overview"><h2>知识点评估</h2><p>按近期作答和诊断计算，仅供参考；无分数的旧记录按正确或错误折算。</p><div id="historyMastery" aria-live="polite"></div></section><section class="history-overview"><h2>学习能力变化</h2><p>仅使用当前账号已有的站内练习记录重算历史评估；这不是正确率，也不是最终能力结论。</p><div id="historyTrend" aria-live="polite"></div></section>
         <div class="grid grid-3" style="margin-bottom:18px;">
@@ -885,7 +885,7 @@
 <script src="assets/competency-model.js"></script>
 <script src="assets/progress-report.js"></script>
 <script src="assets/checklist-account.js"></script>
-<script src="assets/bank-checks.js"></script><script src="assets/cloud-config.js?v=env-switch-1"></script><script src="assets/notes.js?v=4"></script><script src="assets/model-settings.js?v=2"></script><script src="assets/cloud-client.js?v=p3f-1"></script><script src="assets/practice-model.js?v=1"></script><script src="assets/practice-data.js?v=1"></script><script src="assets/practice-workspace.js?v=motion-3"></script><script src="assets/app.js?v=p4e-plan-1"></script>
+<script src="assets/bank-checks.js"></script><script src="assets/cloud-config.js?v=env-switch-1"></script><script src="assets/notes.js?v=4"></script><script src="assets/model-settings.js?v=2"></script><script src="assets/cloud-client.js?v=p3f-1"></script><script src="assets/practice-model.js?v=1"></script><script src="assets/practice-data.js?v=1"></script><script src="assets/practice-workspace.js?v=motion-4"></script><script src="assets/app.js?v=p4e-plan-1"></script>
 <script src="assets/study-progress.js?v=p1a-1"></script>
 <script src="assets/zhiliao-motion.js?v=1"></script>
 <script src="assets/reading-notes.js?v=memory-1"></script>
@@ -905,7 +905,7 @@
 <script src="assets/learning-model.js?v=1"></script>
 <script src="assets/learning-store.js?v=p4a-3"></script>
 <script src="assets/study-reminders.js?v=p5d-1"></script>
-<script src="assets/learning-workspace.js?v=p5c-1"></script>
+<script src="assets/learning-workspace.js?v=motion-4"></script>
 <script src="assets/reading-history.js?v=p3f-1"></script>
 <script src="assets/personal-archive-model.js?v=p4e-1"></script>
 <script src="assets/memory-events.js?v=memory-1"></script>

@@ -2,12 +2,12 @@
 (() => {
   'use strict';const page=document.getElementById('page-bank');if(!page)return;
   const host=document.createElement('section');host.className='practice-workspace';host.id='practiceWorkspace';host.innerHTML=`
-  <header><p class="practice-eyebrow">02 / PRACTICE & REFLECTION</p><h2>站内题库与练习档案</h2><p>按知识点选题，回看作答与复习记录。单次答对不代表已掌握。</p></header>
+  <header><h2>站内练习</h2><p>答对一次不会直接标为已掌握。</p></header>
   <div class="practice-actions"><span id="practiceRecordScope">正在确认账号…</span><button id="practiceRecordsReload" type="button">重新读取</button><button id="practiceRecordsRetry" type="button" hidden>重试待确认保存</button></div><p id="practiceRecordsStatus" role="status"></p>
   <div class="practice-filters"><label>查找题目<input id="practiceRecordSearch" type="search" placeholder="题目名称或内容"></label><label>知识点<select id="practiceRecordKnowledge"><option value="">全部知识点</option></select></label><label>难度<select id="practiceRecordDifficulty"><option value="">全部难度</option><option value="easy">入门</option><option value="medium">进阶</option><option value="hard">挑战</option></select></label><label>查看范围<select id="practiceRecordView"><option value="all">全部站内题</option><option value="retry">待复习</option><option value="history">曾经做错</option></select></label></div>
   <p id="practiceRecordSummary"></p><div id="practiceRecordList"></div>
   <details class="practice-drafts"><summary>针对错题，生成下一次练习的草稿</summary><p>草稿先检查结构、知识关联和重复变体。候选答案尚需独立核验，不会自动进入正式题库或计入掌握度。</p><div class="practice-actions"><label>来源错误作答<select id="practiceDraftSource"></select></label><button id="practiceDraftGenerate" type="button">生成待核验草稿</button></div><p id="practiceDraftStatus" role="status"></p><div id="practiceDraftList"></div></details>
-  <p class="practice-footnote">下方保留原外部题库、筛选和小测。外部人工登记与站内评估分开；历史题面缺失时会明确提示。</p>`;
+  <p class="practice-footnote">外部平台的做题结果需手动登记，与站内作答分开统计。</p>`;
   page.prepend(host);let config=null,state=null,exercises=[],epoch=0,busy=false;
   const $=id=>document.getElementById(id),model=window.ZhiliaoPracticeModel,knowledge=window.ZhiliaoKnowledgeCenter;
   const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node};
