@@ -161,3 +161,28 @@ body .library-shell {width:min(100%,1440px);margin:auto;padding:clamp(12px,2.2vw
 @media(prefers-reduced-motion:reduce){
  #app .page.active {animation:none!important}
 }
+/* The embedded workspace has no fixed toolbar above the question list. */
+#app #page-bank .bank-filter {
+  position:static;inset:auto;z-index:auto;padding:14px;
+  background:var(--chapter-paper);border:1px solid var(--chapter-line);border-radius:15px;
+}
+#page-bank #bankList {grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+#page-bank #bankList>div:not(.empty){
+  min-width:0;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;
+  gap:9px;border:1px solid var(--chapter-line);background:var(--chapter-paper);
+  padding:0 18px 15px;box-sizing:border-box;
+}
+#bankList>div>a.qcard {
+  box-sizing:border-box;flex:0 0 100%;width:100%;min-width:0;
+  padding:18px 0 14px;margin:0 0 4px;overflow-wrap:anywhere;
+}
+#bankList>div>a.qcard:hover{transform:none;background:transparent!important}
+#bankList>div>a.qcard:hover .go-link{color:var(--chapter-tone);text-decoration:underline;text-underline-offset:4px}
+#bankList .qc-tags{flex-wrap:wrap;row-gap:6px}
+#bankList .qc-foot{gap:8px;flex-wrap:wrap}
+#page-bank #bankList>div:focus-within{border-color:var(--chapter-tone)}
+#page-bank #bankList>div>button{margin:0;max-width:100%;white-space:normal}
+@media(max-width:540px){
+ #app #page-bank .bank-filter{padding:9px;gap:8px}
+ #page-bank #bankList>div:not(.empty){padding-inline:12px}
+}

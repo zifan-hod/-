@@ -66,3 +66,39 @@ body:has(#portal:not(.in-floor)) #overview{display:none}
 @media(prefers-reduced-motion:reduce){
  #buildingHost,#floorHost,#portal .floor-link{transition:none!important}
 }
+
+/* A small flock above the ridges. All accents ignore clicks and swipes. */
+.folio-air{position:absolute;inset:0 0 0 43%;overflow:hidden;pointer-events:none}
+.folio-flock{position:absolute;left:13%;top:16%;width:clamp(105px,14vw,260px);height:9%;color:#264a41;opacity:.77}
+.folio-flock i{position:absolute;width:22px;height:10px;rotate:-9deg}
+.folio-flock i::before,.folio-flock i::after{
+  content:"";position:absolute;top:4px;width:53%;height:6px;
+  border-top:2px solid currentColor;border-radius:50%;transform-origin:right center;transform:rotate(20deg)
+}
+.folio-flock i::after{right:0;transform-origin:left center;transform:rotate(-20deg)}
+.folio-air>i{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .folio-flock{animation:glide-sky 24s ease-in-out infinite alternate}
+ .folio-flock i::before,.folio-flock i::after{animation:beat-wing 2.7s var(--beat) ease-in-out infinite}
+ .folio-air>i{display:block;position:absolute;width:4px;height:4px;border-radius:50%;background:#fffbe2;box-shadow:0 0 7px #ffda84;opacity:0;animation:paper-light 7s ease-in-out infinite}
+ .folio-air>i:nth-child(3n){width:6px;height:6px;border-radius:100% 0;box-shadow:0 0 9px #ffe1a7}
+ #beginStudy{position:relative;overflow:hidden;isolation:isolate}
+ #beginStudy::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#fff5,transparent 65%);transform:translateX(-110%)}
+ #beginStudy:is(:hover,:focus-visible)::after{animation:ink-glint .82s ease-out}
+}
+.folio-air.paused *,.folio-air.paused i::before,.folio-air.paused i::after{animation-play-state:paused}
+@keyframes ink-glint{to{transform:translateX(110%)}}
+@keyframes glide-sky{to{transform:translate(115%,36%) scale(.72)}}
+@keyframes beat-wing{0%,38%,100%{scale:1 1}12%{scale:1 -.65}24%{scale:1 .9}31%{scale:1 -.25}}
+@keyframes paper-light{
+ 0%{opacity:0;transform:translate(0,0)}
+ 30%{opacity:.92}
+ 70%{opacity:.55}
+ 100%{opacity:0;transform:translate(var(--drift),-22vh) rotate(155deg)}
+}
+@media(max-width:680px) and (orientation:portrait){
+ .folio-air{inset:0}
+ .folio-flock{top:38%;left:11%;width:24%;height:6%}
+ .folio-flock i{width:15px}
+}
+@media(max-height:500px){.folio-flock{top:6%;width:20%}}

@@ -12,6 +12,29 @@ window.createFolio = (canvas, floors) => {
   ];
   let index=0, position=0, x=0,y=0,tx=0,ty=0, paused=false,frame=0,w,h,portrait;
   const copy=document.querySelector('.folio-copy');
+  // Separate compositor-only accents from the on-demand canvas draw loop.
+  const air=document.createElement('div');
+  air.className='folio-air';
+  air.setAttribute('aria-hidden','true');
+  canvas.after(air);
+  const flock=document.createElement('div');
+  flock.className='folio-flock';
+  air.append(flock);
+  for(const [left,top,scale] of [[0,36,.7],[24,8,.9],[49,25,1.2],[76,0,.65],[94,40,.8]]){
+    const bird=document.createElement('i');
+    bird.style.cssText='left:'+left+'%;top:'+top+'%;scale:'+scale+';--beat:-'+left/20+'s';
+    flock.append(bird);
+  }
+  for(let i=0;i<14;i++){
+    const seed=document.createElement('i');
+    seed.style.cssText='left:'+(16+i*29%72)+'%;top:'+(42+i*11%38)+'%;--drift:'+(i%2?1:-1)*(15+i*3)+'px;animation-delay:-'+i*.83+'s;animation-duration:'+(5+i%5)+'s';
+    air.append(seed);
+  }
+  const mix=(a,b,t)=>'rgb('+[1,3,5].map(k=>{
+    const channel=c=>parseInt(c.slice(k,k+2),16);
+    return Math.round(channel(a)*(1-t)+channel(b)*t);
+  }).join(',')+')';
+  let opening=1,copyMotion;
   function show(n){
     if(!floors[n])return;
     const changed=n!==index;
@@ -21,7 +44,8 @@ window.createFolio = (canvas, floors) => {
     $('folioLine').textContent=spreads[n][1];
     $('beginStudy').textContent='进入'+floors[n].name+'　↗';
     document.querySelectorAll('#floorLinks a').forEach((el,i)=>el.classList.toggle('preview',i===n));
-    if(changed&&!reduced.matches)copy.animate?.([{opacity:.35,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:320});
+    if(changed)copyMotion?.cancel();
+    if(changed&&!reduced.matches&&!paused)copyMotion=copy.animate?.([{opacity:.35,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:320});
     request();
   }
   function step(d){show((index+d+5)%5)}
@@ -50,7 +74,9 @@ window.createFolio = (canvas, floors) => {
     const still=reduced.matches;
     position+= (index-position)*(still?1:.095);
     x=still?0:x+(tx-x)*.09;y=still?0:y+(ty-y)*.09;
-    const [,,sky,ink,sun]=spreads[index],p=position;
+    const p=position,from=Math.floor(p),to=Math.ceil(p);
+    const [sky,ink,sun]=[2,3,4].map(k=>mix(spreads[from][k],spreads[to][k],p-from));
+    opening=still?0:opening*.92;
     const cx=w*(portrait?.5:.715),cy=h*(portrait?.645:.49);
     const size=Math.min(w*(portrait?.44:.25),h*(portrait?.32:.48));
     ctx.fillStyle='#faf7ec';ctx.fillRect(0,0,w,h);
@@ -71,7 +97,7 @@ window.createFolio = (canvas, floors) => {
       ctx.lineTo(4,3);ctx.globalAlpha=.12+l*.085;ctx.fill();
     }
     ctx.globalAlpha=1;
-    ctx.translate(x*.135,y*.1);ctx.rotate(-.09+x*.08+.06*Math.sin(p*2));
+    ctx.translate(x*.135,y*.1+opening*.13);ctx.rotate(-.09+x*.08+.06*Math.sin(p*2));
     // Curved leaves radiating from the spine of an open volume.
     function leaf(side,a,fill,lift=0){
       ctx.save();ctx.scale(side,1);ctx.beginPath();ctx.moveTo(0,.38+a);
@@ -90,10 +116,10 @@ window.createFolio = (canvas, floors) => {
       }
       ctx.restore();
     }
-    const turn=Math.PI*(p%1);
+    const turn=Math.PI*(opening>.012&&index===0 ? .62*opening : p%1);
     if(Math.sin(turn)>.015)leaf(Math.cos(turn),0,'#fffbed',.05+.58*Math.sin(turn));
     ctx.restore();
-    if(!still&&(Math.abs(index-p)>.001||Math.abs(x-tx)+Math.abs(y-ty)>.002))request();
+    if(!still&&(opening>.01||Math.abs(index-p)>.001||Math.abs(x-tx)+Math.abs(y-ty)>.002))request();
   }
   new ResizeObserver(resize).observe(canvas);
   reduced.addEventListener('change',request);
@@ -103,6 +129,6 @@ window.createFolio = (canvas, floors) => {
     overview(){show(index)},
     highlight(id){if(id)show(Number(id)-1)},
     select(id){show(Number(id)-1)},
-    pause(value){paused=value;if(value){cancelAnimationFrame(frame);frame=0}else request()}
+    pause(value){paused=value;air.classList.toggle('paused',value);if(value){cancelAnimationFrame(frame);frame=0}else request()}
   };
 };
