@@ -145,3 +145,19 @@ body .library-shell {width:min(100%,1440px);margin:auto;padding:clamp(12px,2.2vw
  }
 }
 @keyframes chapter-arrive{from{opacity:.25;translate:0 7px}to{opacity:1;translate:0 0}}
+
+/* Short editorial stagger without changing the document scroll or focus. */
+@media(prefers-reduced-motion:no-preference){
+ #app .page.active {animation:none}
+ #app .page.active > :is(.workspace-grid,.notes-layout,.appearance-section,.knowledge-explorer,.practice-list-card,.bank-filter),
+ #page-dashboard.active .study-sync,.library-shell .shelf-tools {
+   animation:chapter-arrive .34s .055s backwards ease-out;
+ }
+ #page-dashboard.active #studyOverview,#page-bank.active #bankList,
+ #page-history.active .archive-ratios,.library-shell .shelf-index {
+   animation:chapter-arrive .38s .095s backwards ease-out;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #app .page.active {animation:none!important}
+}

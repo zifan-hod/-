@@ -42,3 +42,27 @@ body:has(#portal:not(.in-floor)) #overview{display:none}
  .folio-guide{bottom:26%}
 }
 @media(prefers-reduced-motion:reduce){#beginStudy:hover{transform:none}}
+
+/* Keep the toolbar and the navigation outside the animated surface. */
+.floor-content{isolation:isolate;overflow:clip}
+.chapter-sheet{
+  position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(108deg,#f7f5ee 16%,var(--tint) 76%,#fffaf0 97%);
+  box-shadow:0 0 28px #34281520;
+}
+.chapter-sheet::after{
+  content:"";position:absolute;inset-block:0;inset-inline-end:0;width:12%;
+  background:linear-gradient(90deg,transparent,#ffffff80 75%,#836f441c);
+}
+.chapter-sheet[dir=rtl]::after{transform:scaleX(-1)}
+@media(prefers-color-scheme:dark){
+ .chapter-sheet{background:linear-gradient(105deg,#26312a,#3c4842)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #portal.in-floor .floor-link{transition:background .3s,color .3s,border-color .3s,transform .25s}
+ #portal.in-floor .floor-link[aria-current=page]{box-shadow:inset 3px 0 #a18960}
+ #floorHost.is-loading{transform:translateY(9px) scale(.99)}
+}
+@media(prefers-reduced-motion:reduce){
+ #buildingHost,#floorHost,#portal .floor-link{transition:none!important}
+}
