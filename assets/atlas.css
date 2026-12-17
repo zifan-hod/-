@@ -1,0 +1,43 @@
+body:has(#portal:not(.in-floor)) .portal-header,#portal:not(.in-floor){
+ --gold:#dfc796;--ink:#eef5f2;--muted:#acbfca;--line:#bedde62b;
+ background:#061420;color:var(--ink)
+}
+body:has(#portal:not(.in-floor)) .portal-header :is(.portal-brand,.portal-edition){color:#edf4f1}
+#buildingFrame{--light:132 233 211;background:radial-gradient(ellipse at 69% 44%,#113440,transparent 51%),linear-gradient(#061420,#071825 65%,#091421)}
+#folioArt{touch-action:none;cursor:grab}
+#folioArt:active{cursor:grabbing}
+#buildingFrame .folio-copy{color:#f9f5e8;max-width:36%;top:42%}
+#buildingFrame #atlasCount{font:13px/1.6 sans-serif;letter-spacing:.12em;color:#b2cad3;margin:0 0 4vh}
+#buildingFrame #folioIndex{color:rgb(var(--light));white-space:pre}
+#folioTitle{margin:14px 0;letter-spacing:.08em}
+#folioLine{color:#c3d5da;text-wrap:balance}
+#buildingFrame #beginStudy{background:rgb(var(--light));color:#071922;border-radius:3px 20px 3px 3px;font-weight:600;transition:background .45s,translate .25s,box-shadow .3s}
+#beginStudy:hover{box-shadow:0 0 30px rgb(var(--light) / .22)}
+#atlasTip,#atlasPause,.folio-guide,#portal:not(.in-floor) #directory{
+ background:#102637bb;border:1px solid #c1f2ff30;color:#eaf6f5;backdrop-filter:blur(16px);box-shadow:0 10px 32px #020d1c33
+}
+#atlasTip{position:absolute;transform:translate(-50%,-100%);border-radius:8px;pointer-events:none;padding:8px 13px;font-size:14px;max-width:184px}
+#atlasPause{position:absolute;right:5%;top:2%;font-size:12px;min-height:44px}
+.folio-guide{bottom:calc(4% + 108px);right:5%;border-radius:30px}
+.folio-guide button{color:inherit;border-color:transparent;background:transparent}
+#atlasPause:hover,.folio-guide button:hover{background:#234554}
+#portal:not(.in-floor) #floorLinks::before{background:linear-gradient(110deg,#caffef25,#caffef08);box-shadow:inset 0 0 0 1px #cbfff132}
+#portal:not(.in-floor) #floorLinks .floor-link{color:#d6e8ef;border-color:transparent;background:transparent}
+#portal:not(.in-floor) #floorLinks .floor-link .floor-index{color:#c3d6dd}
+#portal:not(.in-floor) #floorLinks .floor-link.preview :is(strong,.floor-index){color:#a8f8df}
+#portal:not(.in-floor) :focus-visible{outline:2px solid #ffdd93;outline-offset:2px}
+@media(max-width:700px) and (orientation:portrait){
+ #buildingFrame .folio-copy{top:3%;left:6%;transform:none;max-width:88%}
+ #buildingFrame #atlasCount,.folio-guide span{display:none}
+ #buildingFrame #folioTitle{font-size:min(10vw,6vh);margin:6px 0}
+ #buildingFrame #beginStudy{margin-top:5px;padding:11px 19px;min-height:44px}
+ .folio-guide{bottom:calc(3% + 72px)}
+ #atlasPause{top:1%}
+}
+@media(max-height:560px){
+ #buildingFrame #atlasCount,.folio-guide span{display:none}
+ .folio-guide{bottom:calc(4% + 62px)}
+ #buildingFrame #beginStudy{margin-top:4px;padding:10px 18px}
+}
+@media(prefers-reduced-motion:reduce){#buildingFrame #beginStudy{transition:none}}
+@media(prefers-reduced-transparency:reduce){#atlasTip,#atlasPause,.folio-guide,#portal:not(.in-floor) #directory{background:#102637}}
