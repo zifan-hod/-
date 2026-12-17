@@ -476,6 +476,7 @@
 <link rel="stylesheet" href="assets/growth-report.css?v=p4e-effect-1">
 <link rel="stylesheet" href="assets/personal-archive.css?v=memory-1">
 <link rel="stylesheet" href="assets/memory-space.css?v=memory-2">
+<link rel="stylesheet" href="assets/chapters.css?v=1">
 </head>
 <body>
 
@@ -703,7 +704,7 @@
       </div>
 
       <!-- 错误知识学习 -->
-      <div class="page" id="page-debug"><iframe id="debugWorkspace" title="编译与内存调试工作区" data-src="debug-lab.html?embedded=1"></iframe></div>
+      <div class="page" id="page-debug"><iframe id="debugWorkspace" title="编译与内存调试工作区" data-src="debug-lab.html?embedded=1&v=chapters-1"></iframe></div>
       <div class="page" id="page-knowledge">
 <header class="editorial-heading"><span class="section-label">03 / KNOWLEDGE</span><h1>把错误，变成理解。</h1><p>从诊断中回看知识点，读懂原因与代码示例。</p></header>
         <section class="knowledge-explorer" aria-labelledby="graphTitle"><div class="explorer-heading"><div><span class="section-label">KNOWLEDGE CONNECTIONS</span><h2 id="graphTitle">知识图谱</h2><p>选择节点查看详情；连线由先修知识指向后续知识。</p></div><button class="btn btn-outline" id="graphReplay">重播关系图</button></div><p class="graph-legend">实心 · 已较熟练　描边 · 当前关联　学习完成与练习评估分开记录</p><div class="graph-scroll"><div id="knowledgeMap" class="knowledge-map"></div></div><p id="graphStatus" role="status">正在读取知识关系…</p></section>
@@ -716,7 +717,7 @@
 
       <!-- 针对性练习 -->
       <div class="page" id="page-practice">
-        <div class="workspace-heading practice-heading"><span class="section-label">PRACTICE / 学习工作台</span><h1>针对性练习</h1><p class="practice-intro">从诊断中发现问题，通过练习把理解变成自己的能力。</p></div>
+        <div class="workspace-heading practice-heading"><span class="section-label">02 / PRACTICE</span><h1>针对性练习</h1><p class="practice-intro">从诊断中发现问题，通过练习把理解变成自己的能力。</p></div>
         <div class="card guided-card" style="background:linear-gradient(135deg,var(--navy-800),var(--navy-600));color:#fff;border:none;">
           <div class="card-title" style="color:#fff;">三阶段引导式学习</div>
           <p style="font-size:13.5px;color:rgba(255,255,255,.82);margin-bottom:16px;">不直接给答案，而是通过「思路描述 → 步骤组装 → 费曼讲解」三步引导你真正理解题目，而不是照抄答案。</p>
@@ -757,7 +758,7 @@
 
       <!-- 题库中心 -->
       <div class="page" id="page-bank">
-<header class="editorial-heading"><span class="section-label">05 / PROBLEM COLLECTION</span><h1>带着问题去练习。</h1><p>站内练习与外部题目索引，找到适合自己的下一题。</p></header>
+<header class="editorial-heading"><span class="section-label">02 / PROBLEM COLLECTION</span><h1>带着问题去练习。</h1><p>站内练习与外部题目索引，找到适合自己的下一题。</p></header>
         <section class="card"><div class="card-title">站内题库与错题本</div>
           <button class="btn" id="bankPractice">选择站内题作答</button>
           <button class="btn btn-outline" id="bankMistakes">查看错题本</button>
@@ -842,7 +843,7 @@
       <div class="page" id="page-history">
         <button type="button" id="historyReload" class="btn btn-outline">重新读取记录</button>
         <button type="button" id="historyExportLocal" class="btn btn-outline" hidden>导出本机作答备份</button>
-<header class="editorial-heading"><span class="section-label">07 / LEARNING JOURNAL</span><h1>每一次理解，都有迹可循。</h1><p>回看自己的学习过程，发现问题，也记录进步。</p></header>
+<header class="editorial-heading"><span class="section-label">05 / LEARNING JOURNAL</span><h1>每一次理解，都有迹可循。</h1><p>回看自己的学习过程，发现问题，也记录进步。</p></header>
         <section id="personalArchive" aria-label="个人学习档案"></section>
         <p id="historyDataStatus" role="status"></p><section class="history-overview"><h2>学习时间线</h2><p>按时间查看诊断与练习；记录缺失时不会补造数据。</p><div id="historyTimeline" aria-live="polite"></div></section><section class="history-overview"><h2>知识点评估</h2><p>按近期作答和诊断计算，仅供参考；无分数的旧记录按正确或错误折算。</p><div id="historyMastery" aria-live="polite"></div></section><section class="history-overview"><h2>学习能力变化</h2><p>仅使用当前账号已有的站内练习记录重算历史评估；这不是正确率，也不是最终能力结论。</p><div id="historyTrend" aria-live="polite"></div></section>
         <div class="grid grid-3" style="margin-bottom:18px;">
