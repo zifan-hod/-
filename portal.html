@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>知了 · 数字图书馆</title>
+  <script src="assets/portal-entry.js?v=2"></script>
+  <link rel="stylesheet" href="assets/reminder-coordinator.css?v=p5d-1">
+  <script src="assets/care-core.js?v=1" defer></script>
+  <script src="assets/reminder-preferences.js?v=p5d-1" defer></script>
+  <script src="assets/reminder-coordinator.js?v=p5d-1" defer></script>
+  <link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/library-portal.css?v=folio-1">
+  <script src="assets/portal-routes.js?v=p4a-1" defer></script><script src="assets/folio.js?v=1" defer></script><script src="assets/library-portal.js?v=folio-1" defer></script>
+<link rel="stylesheet" href="assets/folio.css?v=1">
+</head>
+<body>
+  <header class="portal-header"><a href="#/" class="portal-brand" aria-label="知了，返回图书馆首页"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8Q10 7 16 13Q22 7 30 8V24Q21 23 16 28Q11 23 2 24ZM16 13V28M6 4Q12 4 16 9Q20 4 26 4M6 13L12 15M6 18L12 20M26 13L20 15M26 18L20 20"/></svg>知了 <small>ZHILIAO</small></a><span class="portal-edition">数字图书馆</span><button id="overview" type="button">图书馆首页 ↗</button></header>
+  <main id="portal" aria-label="数字图书馆门户">
+    <div id="buildingHost" class="building-host"><div id="buildingFrame">
+      <canvas id="folioArt" aria-hidden="true"></canvas>
+      <section class="folio-copy">
+        <p id="folioIndex"></p>
+        <h1 id="folioTitle">从一页开始</h1>
+        <p id="folioLine"></p>
+        <button id="beginStudy">进入学习中心　↗</button>
+      </section>
+      <div class="folio-guide"><button id="folioPrev" aria-label="上一层预览">←</button><span>滚动换景</span><button id="folioNext" aria-label="下一层预览">→</button></div>
+    </div></div>
+    <aside class="floor-directory" id="directory" aria-label="五层功能目录"><div class="directory-heading"><span>馆内目录</span><button id="directoryToggle" type="button" aria-expanded="true" aria-controls="floorLinks" aria-label="收起楼层目录">−</button></div><nav id="floorLinks" aria-label="选择楼层"></nav></aside>
+    <section id="floorHost" class="floor-host" hidden aria-label="楼层内容">
+      <header class="floor-toolbar"><div><p class="eyebrow" id="floorNumber"></p><h1 id="floorTitle" tabindex="-1" aria-describedby="floorContext"></h1></div><label><select id="floorViews" aria-label="本层功能"></select></label><button id="toolsToggle" aria-expanded="false" aria-controls="floorTools">更多</button><div class="common-tools" id="floorTools"><button id="notes" type="button">笔记</button><button id="settings" type="button">设置</button><button id="account" type="button">登录 / 退出</button></div><button id="returnOverview" type="button">← 总览</button></header>
+      <div class="floor-content"><iframe id="workspaceFrame" title="知了学习业务工作区" hidden></iframe><iframe id="readingFrame" title="第四层人文阅读 · 个人云端书架" hidden></iframe></div>
+      <p class="floor-context" id="floorContext"></p>
+    </section>
+    <div id="sceneStatus" class="scene-status" role="status" aria-live="polite">正在打开图书馆…</div>
+    <div id="loadError" class="load-error" hidden role="alert"><p id="errorText"></p><button id="retry" type="button">重试当前空间</button><a id="standalone">独立打开</a><button id="dismissError" type="button">关闭提示</button></div>
+  </main>
+  <noscript>此门户需要 JavaScript。可直接打开 <a href="library.html">人文阅读书架</a> 或 <a href="index.html#/dashboard">学习中心</a>。</noscript>
+</body>
+</html>

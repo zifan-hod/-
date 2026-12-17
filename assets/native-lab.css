@@ -1,0 +1,16 @@
+#native-lab{scroll-margin-top:16px}
+#native-lab .native-import{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
+#native-lab .native-import label{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:100%}
+#native-lab input[type=file]{max-width:100%}
+#native-lab #nativeFiles{max-width:100%}
+#native-lab #nativeName{min-width:0;max-width:100%;font:inherit;padding:6px}
+#native-lab #nativeEditor{min-height:340px;margin-top:8px}
+#native-lab #nativeInput{min-height:80px;margin-top:8px}
+#native-lab pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;min-height:40px}
+#native-lab p{overflow-wrap:anywhere}
+#nativeTracePanel[hidden]{display:none}
+#nativeFrames{padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+#nativeFrames li{overflow-wrap:anywhere;background:var(--surface-soft,#edf2ee);color:var(--text-main,#292e28);padding:8px 12px;border-left:3px solid var(--brand,#354b3d)}
+#nativeSeek{width:100%}
+:root[data-theme=dark] #native-lab input:not([type=checkbox]){color:var(--text-main);background:var(--surface-soft);border-color:var(--stroke)}
+@media(max-width:560px){#native-lab .bar{align-items:flex-start}#native-lab #nativeEditor{min-height:260px}}

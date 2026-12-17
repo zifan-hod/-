@@ -1,0 +1,35 @@
+.growth-report{border-block:1px solid var(--rule);margin:24px 0;padding:20px 0}
+.growth-report .growth-actions,.growth-report .growth-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.growth-report .growth-head{justify-content:space-between}
+#personalArchive .growth-report :is(button,select){font:inherit;font-size:14px;color:inherit;cursor:pointer;background:transparent;border:1px solid var(--rule);border-radius:10px;min-height:42px;padding:8px 13px;max-width:100%}
+#personalArchive .growth-report button:disabled{opacity:.52;cursor:default}
+.growth-report .growth-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));margin:16px 0;gap:14px}
+.growth-facts>div{border-left:2px solid #a8844866;padding-left:14px}
+.growth-facts strong{display:block;font:500 22px/1.6 Georgia,"Songti SC",serif}
+.growth-report .growth-topics{list-style:none;margin:0;padding:0}
+.growth-topics li{padding:15px 0;border-bottom:1px solid var(--rule)}
+.growth-topics .growth-actions{margin-top:10px}
+.growth-report h4{margin:20px 0 8px;font-weight:500;letter-spacing:.05em}
+@media(max-width:600px){#personalArchive .growth-report :is(button,select){min-height:44px}.growth-report .growth-actions{gap:6px}}
+.growth-report .growth-analysis{margin:20px 0;padding:16px clamp(12px,2vw,26px);border-block:1px solid var(--rule);background:#70967b0d}
+.growth-report .growth-analysis h4{margin:0 0 6px}
+.growth-analysis summary{cursor:pointer;font-size:14px;line-height:44px;text-decoration:underline;text-underline-offset:4px}
+.growth-analysis pre{max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;color:inherit;background:#81978012;font-size:13px}
+#personalArchive .growth-analysis .growth-primary{background:#275746;color:#fffdf5;min-height:44px}
+.growth-analysis ol{margin:0;padding-left:1.4em}
+.growth-analysis li{padding:14px 0;line-height:1.8;border-top:1px solid var(--rule)}
+.growth-report .growth-topics li:focus{outline:2px solid #a88448;outline-offset:4px}
+.growth-report .growth-analysis [role=status]:empty{display:none}
+.growth-common{margin:16px 0;padding:12px 16px;border-left:2px solid #ad8751;background:#ad87510c}
+.growth-common summary{cursor:pointer;font-weight:500;line-height:2}
+.review-band{display:inline-block;border:1px solid #6287756b;color:inherit;font-size:12px;border-radius:20px;padding:4px 10px;margin:0 10px 6px 0}
+.review-band[data-priority="2"],.review-band[data-priority="3"]{background:#b67a321c;border-color:#b67a3299}
+#personalArchive .knowledge-brain small[hidden]{display:none}
+.review-outcomes{margin:22px 0;padding:0 0 18px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.review-outcomes article{padding:16px 0 8px;border-top:1px solid var(--rule);margin-top:16px;overflow-wrap:anywhere}
+.review-outcomes small{display:block;line-height:1.8;margin:5px 0}
+.review-outcomes summary{cursor:pointer;padding:12px 0;font-size:14px}
+.outcome-bar{display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:center;gap:12px;max-width:600px;margin:12px 0;font-size:13px}
+.outcome-bar>span:nth-child(2){height:7px;border-radius:5px;background:#82989030;overflow:hidden}
+.outcome-bar span span{display:block;height:100%;background:#397b69;border-radius:5px}
+.review-outcomes article .outcome-bar:first-of-type span span{background:#ac8951}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>编译与内存调试 · 知了</title>
+<script src="assets/theme.js"></script>
+<link rel="icon" href="assets/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182c43;background:#f3f5f9;font:15px/1.55 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+a{color:#284da0}h1{font-size:clamp(26px,4vw,40px);margin:.4em 0 0}h2{font-size:17px;margin:0 0 12px}p{margin:5px 0 16px;color:#4e6074}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+section{background:white;border:1px solid #dbe2ec;border-radius:12px;padding:18px;margin-bottom:14px;min-width:0}
+textarea,pre,code,td{font:14px/1.6 ui-monospace,Consolas,monospace}
+textarea{background:#15243a;color:#edf4ff;border:0;border-radius:8px;width:100%;padding:14px;min-height:230px;resize:vertical;tab-size:4}
+button,select{font:inherit;border:1px solid #b7c5d7;border-radius:6px;padding:5px 10px;background:white;color:#253b59;cursor:pointer}
+button.primary{background:#294db2;color:white;border-color:#294db2}button:disabled{opacity:.46;cursor:default}
+:focus-visible{outline:3px solid #ff9c42;outline-offset:2px}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.status{color:#203f74;margin:8px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}th,td{padding:6px;border-bottom:1px solid #e2e7ef}
+mark{background:#ffe4a8;color:#412f0d;border-radius:3px}pre{overflow:auto;background:#f4f6fa;padding:10px;max-height:210px}
+#listing{margin:0;padding:0;list-style:none;max-height:360px;overflow:auto}#listing li{display:flex;align-items:baseline;gap:8px;min-height:26px}
+#listing code{white-space:pre}#listing button{min-width:56px;font:13px monospace}#listing button[aria-pressed=true]{color:#932b26;background:#ffe5dc}
+li[aria-current=step]{background:#e2edff}summary{cursor:pointer}small{color:#516174}
+@media(max-width:760px){main{padding:14px}.grid{display:block}section{padding:14px}}
+
+body{font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75;letter-spacing:.015em;background:radial-gradient(ellipse at 90% 0%,rgba(196,215,250,.45),transparent 38%),#f2f5fa}
+section{border-color:#e2eaf4;box-shadow:0 6px 24px rgba(45,70,110,.055)}
+h1,h2{letter-spacing:.02em;line-height:1.4}p{line-height:1.8}textarea,pre,code,td{letter-spacing:normal}
+</style>
+<link rel="stylesheet" href="assets/workspace.css">
+<link rel="stylesheet" href="assets/structure-lab.css?v=hanoi-help-1">
+<link rel="stylesheet" href="assets/native-lab.css?v=1">
+<link rel="stylesheet" href="assets/debug-ui.css?v=2">
+<body class="debug-page">
+<main>
+<header class="lab-header"><a href="index.html" class="lab-brand" aria-label="知了，返回学习首页"><span class="lab-brand-mark" aria-hidden="true"></span><span>知了 <small>ZHILIAO</small></span></a><div class="lab-header-actions"><fieldset class="lab-theme"><legend>外观</legend><label><input type="radio" name="theme" value="light"><span>亮色</span></label><label><input type="radio" name="theme" value="dark"><span>暗色</span></label><label><input type="radio" name="theme" value="system"><span>随系统</span></label></fieldset><a href="index.html" class="back-home">返回学习首页 ↗</a></div></header>
+<div class="lab-hero"><span class="lab-kicker">THE CODE LAB / 知了实验室</span><h1>编译与内存调试<span>让每一步运行，都有迹可循。</span></h1></div>
+<p>完整函数、递归和多文件项目使用“原生 C/C++”入口，可选汇编与真实函数调用回放；原有 C 子集工具继续提供浏览器内的单步、断点与内存观察。</p>
+<p>把受支持的 C 语言子集编译成 WebAssembly，再逐句执行，观察变量在内存中的变化。循环案例中可先观察自动暂停，再将 <code>while (1)</code> 改为 <code>while (i &lt;= 4)</code> 并重新编译，比较结果。</p>
+<nav class="lab-nav" aria-label="调试工具"><a href="#native-lab"><span>01</span><div>原生项目<small>函数 · 递归 · 汇编</small></div></a><a href="#compiler-lab"><span>02</span><div>单步与内存<small>C 子集 · 断点 · 字节</small></div></a><a href="#structure-lab"><span>03</span><div>数据结构<small>汉诺塔 · 栈 · 队列</small></div></a></nav>
+<section id="native-lab" aria-labelledby="nativeTitle" class="lab-workspace">
+<div class="workspace-title"><div><span class="lab-kicker">01 / NATIVE WORKSPACE</span><h2 id="nativeTitle">原生 C/C++ 工作区</h2><p>从完整函数到多文件项目，编译、运行，再看清每一次调用。</p></div><button type="button" id="nativeConnect">连接本机编译服务</button></div>
+<div class="native-workbench">
+<aside class="native-project" aria-label="项目文件管理">
+<div class="pane-title"><span>项目文件</span><span id="nativeFileCount"></span></div>
+<label class="field-caption" for="nativeFiles">当前文件</label><select id="nativeFiles"></select>
+<div class="native-import"><label for="nativeImport">导入源码文件<input type="file" id="nativeImport" multiple accept=".c,.cpp,.cc,.cxx,.h,.hpp,.hh,.hxx"></label><label for="nativeFolder">导入项目目录<input type="file" id="nativeFolder" multiple webkitdirectory></label></div>
+<div class="new-file"><label for="nativeName">新文件名</label><input id="nativeName" placeholder="src/helper.c"><button type="button" id="nativeAdd">添加文件</button></div>
+<button type="button" id="nativeExample" class="example-action">载入完整汉诺塔项目</button>
+<p class="project-note">支持 C17 / C++17、标准库、自定义函数和递归。目录导入保留相对路径，暂不自动处理 CMake、外部依赖或平台专用项目。</p>
+</aside>
+<div class="native-coding">
+<div class="pane-title"><label for="nativeEditor">源代码</label><span class="mono-label">C / C++</span></div>
+<p class="editor-note">文件仅保留在当前页面，刷新前请自行保存。</p>
+<textarea id="nativeEditor" spellcheck="false" autocapitalize="off"></textarea>
+<div class="native-options"><label><input type="checkbox" id="nativeAssembly"> 生成汇编<span>含源码对照</span></label><label><input type="checkbox" id="nativeTrace" checked> 记录函数调用<span>x86 插桩回放</span></label></div>
+<div class="stdin-block"><label for="nativeInput">标准输入 <span>用于 scanf / cin</span></label><textarea id="nativeInput" placeholder="在这里填写程序需要读取的输入"></textarea></div>
+<div class="native-actionbar"><span>先编译，再运行</span><div><button type="button" id="nativeBuild">编译项目</button><button type="button" class="primary" id="nativeRun" disabled>运行已编译程序</button></div></div>
+</div>
+<aside class="native-results" aria-label="执行结果与调用栈">
+<div class="pane-title"><span>运行与观察</span><span class="mono-label">OUTPUT</span></div>
+<p id="nativeStatus" role="status">尚未连接。仅在本机预览可用；本地服务命令：python server/native_compiler.py</p>
+<details open class="output-block"><summary>编译与链接诊断</summary><pre id="nativeLog">尚未编译</pre></details>
+<details open class="output-block"><summary>程序运行输出</summary><pre id="nativeOutput">尚未运行</pre></details>
+<div id="nativeAsm" aria-label="编译器生成的汇编"></div>
+<div id="nativeTracePanel" hidden>
+<h3>真实函数调用轨迹</h3>
+<p class="trace-note">回放已发生的进入与返回，栈顶在上。第三方预编译库内部没有插桩，异常或非正常跳转可能使记录不完整。</p>
+<div class="bar"><label for="nativeThread">线程</label><select id="nativeThread"></select></div>
+<div class="trace-actions"><button type="button" id="nativePrev">上一次调用</button><button type="button" id="nativeNext">下一次调用</button></div>
+<label for="nativeSeek" id="nativeTracePosition">调用事件</label><input type="range" id="nativeSeek" min="0" max="0" value="0">
+<p id="nativeTraceEvent" role="status"></p><ol id="nativeFrames" aria-label="真实调用栈"></ol>
+</div>
+</aside>
+</div>
+<div class="native-footnote"><span class="lab-status-dot" aria-hidden="true"></span><p>本机执行 · 使用当前用户权限运行，请仅使用可信源码。调用轨迹为执行后回放，不显示未经采集的参数值；实时断点、逐行调试和任意数据结构自动绘图尚未接入。</p></div>
+</section>
+<div class="section-intro"><span class="lab-kicker">02 / STEP THROUGH</span><h2>逐句执行，观察内存变化。</h2><p>在浏览器中运行受支持的 C 子集，停在断点，看看变量如何改变。</p></div><div class="grid" id="compiler-lab"><div>
+<section><h2><label for="source">源代码</label></h2>
+<p id="compilerScope"><strong>此编辑区仅支持单个 int main()，暂不支持自定义函数、递归或 printf。</strong>完整 C/C++ 代码请使用<a href="#native-lab">上方原生编译入口</a>；汉诺塔图形教学可使用<a href="#structure-lab">下方的专用可视化</a>。</p>
+<div class="bar"><label for="example">示例</label><select id="example"><option value="pointer">指针修改整数</option><option value="loop">循环累加</option></select><button id="loadExample">载入示例</button></div>
+<textarea id="source" aria-describedby="compilerScope" maxlength="8192" spellcheck="false" autocapitalize="off"></textarea>
+<div class="bar"><button class="primary" id="compile">编译</button><button id="reset" disabled>重新开始</button></div>
+<details><summary>支持的 C 语法</summary><p>支持一个 int main()、初始化的 int、指向整数的指针、取址与解引用、整数四则运算和取余、比较、带花括号的 while、return 和 // 注释。请在 main 最外层声明变量。暂不支持输入输出库、数组、自定义函数或完整 C++。整数按 Wasm 的 32 位规则运算。</p></details>
+</section>
+<section><h2>编译产物</h2><div id="artifact">编译后可查看当前源码生成的模块字节。</div>
+<details><summary>当前语句生成的指令</summary><p><code>i32.load</code> 从地址读取整数，<code>i32.store</code> 将整数写回地址。普通语句末尾的常量告诉调试器下一步执行位置。</p><pre id="instructions">等待编译</pre></details></section>
+</div><div>
+<section><h2>执行位置与断点</h2>
+<div class="bar"><button id="step" disabled>单步执行</button><button id="run" disabled>继续运行</button></div>
+<div class="status" id="status" role="status">等待编译</div>
+<p id="compilerHelp" hidden>此 C 子集编译器不支持 void 函数、char 参数或递归；代码前的行号也不是源码。完整函数请使用<a href="#native-lab">原生 C/C++ 编译入口</a>。汉诺塔也可以使用<a href="#structure-lab">专用教学可视化</a>。你的代码会保留在此处，不会自动替换。</p>
+<small>高亮行即将执行。点击可执行行的行号可切换断点。</small>
+<ol id="listing" aria-label="调试源码"></ol></section>
+<section><h2>变量与内存</h2><p>地址是本次程序在线性内存中的字节偏移。每个 int 占 4 字节，低地址在左，标色表示本次操作改变的字节。</p>
+<div class="scroll"><table><thead><tr><th>变量</th><th>地址</th><th>当前值</th><th>内存字节</th></tr></thead><tbody id="slots"></tbody></table></div></section>
+</div></div>
+<section id="structure-lab" aria-label="递归与数据结构教学模拟"><span class="lab-kicker">03 / STRUCTURE STUDIES</span>
+<div id="zhiliao-hanoi">
+  <h2>递归与数据结构可视化</h2>
+  <p>选择汉诺塔观察盘子、函数参数与调用栈，或比较栈和队列的进出顺序。上一步会恢复教学快照，不是逆向执行 C 程序。</p>
+  <p class="structure-boundary">这里运行的是固定算法教学模拟；下方代码是伪代码，不会送入上面的 C 子集编译器，也不会修改你的源代码。</p>
+  <div class="viz-controls zh-controls">
+    <label class="form-label" for="zh-kind">观察对象</label><select class="form-select" id="zh-kind"><option value="hanoi">汉诺塔 · 递归调用栈</option><option value="stack">栈 · 后进先出</option><option value="queue">队列 · 先进先出</option></select>
+    <div id="zh-size-label"><label class="form-label" for="zh-size">盘子数量</label><select class="form-select" id="zh-size"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></div>
+  </div>
+  <div id="zh-scene"></div>
+  <div class="viz-row zh-readout" aria-live="polite"><span id="zh-event"></span></div>
+  <div class="viz-controls"><button type="button" class="btn" id="zh-restart">从头开始</button><button type="button" class="btn" id="zh-prev">上一步</button><button type="button" class="btn btn-primary" id="zh-next">下一步</button><button type="button" class="btn" id="zh-play">自动播放</button><span class="text-small tabular-nums" id="zh-count"></span></div>
+  <div id="zh-code"></div>
+  <details id="hanoiReference"><summary>标准 C 完整参考（可在上方原生编译入口运行；C 子集编辑区不支持）</summary>
+    <p>包含 move 的定义和 main 入口。柱名是字符，使用单引号：h(3, 'A', 'B', 'C')。可改为 10 个盘子，输出 1023 次移动；当前图形演示仍限定 1—4 个盘子。代码没有行号。</p>
+    <button type="button" id="copyHanoiReference">复制完整 C 代码</button><span id="copyHanoiStatus" role="status"></span>
+    <pre class="hanoi-reference-code"><code id="hanoiReferenceCode">#include &lt;stdio.h&gt;
+
+void move(char from, char to) {
+    printf("%c -&gt; %c\n", from, to);
+}
+
+void h(int n, char from, char aux, char to) {
+    if (n == 0) return;
+    h(n - 1, from, to, aux);
+    move(from, to);
+    h(n - 1, aux, from, to);
+}
+
+int main(void) {
+    h(3, 'A', 'B', 'C');
+    return 0;
+}</code></pre>
+  </details>
+</div>
+</section>
+<footer class="lab-footer"><span>知了 · 保持好奇，持续生长。</span><span>Stay Curious. Keep Growing.</span></footer>
+</main>
+<script src="assets/structure-traces.js"></script><script src="assets/structure-lab.js?v=hanoi-help-1"></script>
+<script src="assets/debug-compiler.js"></script><script src="assets/debug-lab.js?v=hanoi-help-1"></script>
+<script src="assets/native-lab.js?v=1"></script>
+</body>
+</html>
