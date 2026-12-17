@@ -41,3 +41,11 @@
   .companion-panel header button{min-height:44px}
   .quiet-settings{scroll-margin-top:66px}
 }
+@supports (backdrop-filter:blur(12px)){
+ .zh-notice{background:rgba(255,253,245,.81);backdrop-filter:blur(22px) saturate(125%);border-color:#ffffffa8;box-shadow:0 10px 32px #152f2926,inset 0 0 0 1px #3449320c}
+}
+@media(prefers-reduced-motion:no-preference){
+ .zh-notice:not([hidden]){animation:notice-rise .32s cubic-bezier(.2,.76,.3,1)}
+ @keyframes notice-rise{from{opacity:0;translate:0 10px;scale:.985}}
+}
+@media(prefers-reduced-transparency:reduce){.zh-notice{background:#fcfaf2;backdrop-filter:none}}

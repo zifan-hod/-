@@ -8,7 +8,7 @@
     panel.className='knowledge-brain';header.className='archive-heading archive-filters';
     filter.setAttribute('aria-label','知识领域');filter.add(new Option('全部领域',''));
     for(const d of model.domains)filter.add(new Option(d.name,d.id));
-    header.append(el('h3','我的知识记忆'),filter);
+    header.append(el('h3','知识记忆'),filter);
     layout.className='memory-layout';map.className='memory-space';info.setAttribute('aria-live','polite');
     const stats=el('small','正在核对学习和阅读记录…'),details=el('aside'),tools=el('div'),range=el('input'),dates=el('div');
     tools.className='memory-tools';dates.className='memory-tools';
@@ -101,7 +101,17 @@
       highlight.setAttribute('aria-label','记忆重点');
       for(const [id,name] of Object.entries({none:'不突出重点',pending:'待复习',repeat:'反复判错',pre:'先修知识',recent:'最近七天',assessed:'已有评估'}))
         highlight.add(new Option(name,id));
-      tools.insertBefore(highlight,stamp);range.before(reviewHint);reviewHint.hidden=true;
+      const extras=el('details'),summary=el('summary','显示选项'),settings=el('div');
+      extras.className='memory-options';settings.className='memory-tools';
+      settings.append(focus,reset,label,scope);extras.append(summary,settings,guide);
+      tools.insertBefore(highlight,stamp);tools.after(extras);
+      stats.className='memory-summary';
+      const counts=el('details'),caption=el('summary','记录明细');
+      counts.className='memory-counts';stats.before(counts);counts.append(caption,stats);
+      guide.className='memory-guide';
+      details.className='memory-inspector';
+      const quick=el('small');quick.className='memory-quick';counts.before(quick);
+      range.before(reviewHint);reviewHint.hidden=true;
       for(const [value,label] of Object.entries(outcomeModes))highlight.add(new Option(label,value));
       let signals=new Map();
       const date=t=>new Date(t).toLocaleString('zh-CN',{hour12:false});
@@ -121,7 +131,7 @@
         scene.select(id,m);
         const history=shown.filter(e=>e.knowledge_ids.includes(id));
         const historical=period.value!=='0'||shown.length!==filtered.length;
-        info.replaceChildren(el('small',model.domains.find(d=>d.id===n.domain)?.name+' · '+history.length+' 段记忆'),el('h3',n.name));
+        info.replaceChildren(el('small',model.domains.find(d=>d.id===n.domain)?.name+' · '+history.length+' 段记忆'));
         if(!historical)info.append(el('strong',(n.studyLabel==='暂无学习记录'&&history.length?'暂无课程学习记录':n.studyLabel)+' · '+n.level));
         else info.append(el('small','回放仅展示当时的学习事件'));
         if(!historical&&Object.hasOwn(outcomeModes,highlight.value)){
@@ -162,7 +172,7 @@
           const jump=el('button',(type==='关联'?'关联':id===a?'后续':'先修')+' · '+byId.get(other).name);
           jump.onclick=()=>inspect(other);info.append(jump);
         }
-        if(!history.length)info.append(el('small','当前范围暂无可追溯记忆'));
+        if(!history.length&&historical)info.append(el('small','当前范围暂无可追溯记忆'));
         for(const e of history.slice(0,limit)){
           const button=el('button',date(e.created_at)+' · '+e.memory_type+(e.result?' · '+e.result:''));
           button.className='memory-entry';button.onclick=()=>inspect(id,e);info.append(button);
@@ -209,6 +219,8 @@
         scene.mark(unavailable?new Set():marked);
         scene.set(shown,focusId?new Set([focusId]):domain,fresh,timer===null?1200:1150/Number(speed.value));fresh=new Set();
         const fields=new Set(shown.flatMap(e=>e.knowledge_ids.filter(k=>focusId?k===focusId:domain.has(k)).map(k=>byId.get(k).domain)));
+        quick.textContent=(shown.length?shown.length+' 段记忆 · '+fields.size+' 个领域':'暂无关联记忆')+
+          (missing.length?' · 部分来源不可用':'')+(!historical&&!focusId&&!data.assessment?' · 评估来源不完整':'');
         stamp.textContent=shown.length+' / '+filtered.length+' 段';
         const cutoff=shown.length?' · 最近 '+date(shown.at(-1).created_at):' · 尚无关联记忆';
         stats.textContent=shown.length+' 个粒子 · '+fields.size+' 个领域'+cutoff+(missing.length?' · 部分来源不可用':'')+(shown.length>2400?' · 画布展示最近 2400 个':'');
@@ -235,7 +247,7 @@
         range.min=0;range.max=filtered.length;range.value=filtered.length;range.disabled=!filtered.length;
         if(focusId)scene.focus(focusId);
         replay();
-        if(!(begin<=end)||!dates.hidden&&to.value>to.max)stats.textContent='请选择有效的起止日期。';
+        if(!(begin<=end)||!dates.hidden&&to.value>to.max)quick.textContent=stats.textContent='请选择有效的起止日期。';
       }
       highlight.onchange=()=>{pause();replay()};
       locate=(id,first,last)=>{

@@ -141,3 +141,28 @@ body:has(#portal:not(.in-floor)) #overview{display:none}
 #portal:not(.in-floor) .floor-link.preview{background:#e7ecdf;border-color:transparent}
 #portal:not(.in-floor) .floor-link::after{content:none}
 .folio-guide{border-radius:9px;background:#faf7ebc9}
+/* A quiet glass rail with a single moving selection marker. */
+#portal:not(.in-floor) #directory{
+ background:#fbfaf1ce;backdrop-filter:blur(20px) saturate(118%);
+ border:1px solid #ffffffba;border-radius:18px;box-shadow:0 14px 34px #0b2b2014
+}
+#portal:not(.in-floor) #floorLinks{position:relative;isolation:isolate}
+#portal:not(.in-floor) #floorLinks::before{
+ content:"";position:absolute;inset:0 auto 0 0;z-index:-1;width:20%;border-radius:12px;
+ background:#ffffffbd;box-shadow:0 3px 12px #25413112;
+ transform:translateX(var(--offset,0%));pointer-events:none
+}
+#floorLinks:has([data-floor="2"].preview){--offset:100%}
+#floorLinks:has([data-floor="3"].preview){--offset:200%}
+#floorLinks:has([data-floor="4"].preview){--offset:300%}
+#floorLinks:has([data-floor="5"].preview){--offset:400%}
+#portal:not(.in-floor) #floorLinks .floor-link.preview{background:transparent}
+#portal:not(.in-floor) .floor-link.preview .floor-index{animation:none}
+.folio-air::after{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #portal:not(.in-floor) #floorLinks::before{transition:transform .5s cubic-bezier(.2,.8,.24,1)}
+ .folio-air .folio-flock{translate:var(--wind,0px) 0;transition:translate .68s ease-out}
+ #beginStudy:hover{translate:3px 0;transform:none}
+ #beginStudy{transition:translate .24s,box-shadow .25s}
+}
+@media(prefers-reduced-transparency:reduce){#portal:not(.in-floor) #directory{background:#f8f7ef}}

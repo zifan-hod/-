@@ -17,30 +17,6 @@ window.createFolio = (canvas, floors) => {
   air.className='folio-air';
   air.setAttribute('aria-hidden','true');
   canvas.after(air);
-  // One reusable set of paper leaves. Each spread sends them along a new arc.
-  const pages=Array.from({length:3},(_,i)=>{
-    const page=document.createElement('b');
-    page.className='loose-leaf';
-    page.style.setProperty('--leaf-width',(12+i%3*5)+'px');
-    air.append(page);
-    return page;
-  });
-  let flight=[];
-  function turnLeaves(n){
-    flight.forEach(a=>a.cancel());
-    flight=[];
-    if(paused||reduced.matches||!air.animate)return;
-    const scale=Math.min(air.clientWidth,air.clientHeight);
-    const side=n%2?-1:1;
-    pages.forEach((page,i)=>{
-      const dx=side*(i-1)*scale*.105,dy=scale*(.23+.055*(i%4));
-      flight.push(page.animate([
-        {transform:'translate(0,0) rotate(0) scale(.2)',opacity:0},
-        {transform:'translate('+dx*.32+'px,'+(-dy*.63)+'px) rotate('+side*50+'deg) scale(1)',opacity:.95,offset:.36},
-        {transform:'translate('+dx+'px,'+(-dy)+'px) rotate('+side*(135+i*13)+'deg) scale(.38)',opacity:0}
-      ],{duration:1150+i*65,delay:i*48,easing:'cubic-bezier(.19,.58,.42,1)'}));
-    });
-  }
   const flock=document.createElement('div');
   flock.className='folio-flock';
   air.append(flock);
@@ -48,11 +24,6 @@ window.createFolio = (canvas, floors) => {
     const bird=document.createElement('i');
     bird.style.cssText='left:'+left+'%;top:'+top+'%;scale:'+scale+';--beat:-'+left/20+'s';
     flock.append(bird);
-  }
-  for(let i=0;i<5;i++){
-    const seed=document.createElement('i');
-    seed.style.cssText='left:'+(16+i*29%72)+'%;top:'+(42+i*11%38)+'%;--drift:'+(i%2?1:-1)*(15+i*3)+'px;animation-delay:-'+i*.83+'s;animation-duration:'+(5+i%5)+'s';
-    air.append(seed);
   }
   const mix=(a,b,t)=>'rgb('+[1,3,5].map(k=>{
     const channel=c=>parseInt(c.slice(k,k+2),16);
@@ -63,7 +34,7 @@ window.createFolio = (canvas, floors) => {
     if(!floors[n])return;
     const changed=n!==index;
     index=n;
-    if(changed)turnLeaves(n);
+
     $('folioIndex').textContent=['一层','二层','三层','四层','五层'][n];
     $('folioTitle').textContent=spreads[n][0];
     $('folioLine').textContent=spreads[n][1];
@@ -83,8 +54,12 @@ window.createFolio = (canvas, floors) => {
   },{passive:true});
   canvas.onpointerdown=e=>{start=e.clientY;canvas.setPointerCapture(e.pointerId)};
   canvas.onpointerup=e=>{if(Math.abs(start-e.clientY)>38)step(Math.sign(start-e.clientY))};
-  canvas.onpointermove=e=>{tx=e.offsetX/w-.5;ty=e.offsetY/h-.5;request()};
-  canvas.onpointerleave=()=>{tx=ty=0;request()};
+  canvas.onpointermove=e=>{
+    tx=e.offsetX/w-.5;ty=e.offsetY/h-.5;
+    if(!reduced.matches)air.style.setProperty('--wind',Math.round(tx*35)+'px');
+    request();
+  };
+  canvas.onpointerleave=()=>{tx=ty=0;air.style.setProperty('--wind','0px');request()};
   function resize(){
     w=canvas.clientWidth;h=canvas.clientHeight;
     portrait=w<=680&&h+50>w;
@@ -109,7 +84,7 @@ window.createFolio = (canvas, floors) => {
     wash.addColorStop(0,sky);wash.addColorStop(1,'#faf7ec');
     ctx.fillStyle=wash;ctx.fillRect(0,0,w,h);
     ctx.save();ctx.translate(cx+x*18,cy+y*12);ctx.scale(size,size);
-    // Solar dial: the five major marks correspond to the five spaces.
+    // A diffuse wash of light across the paper.
     ctx.save();
     ctx.translate(.23*Math.cos(p*1.7),-.43+.08*Math.sin(p));
     const halo=ctx.createRadialGradient(0,0,.31,0,0,.64);
@@ -118,18 +93,6 @@ window.createFolio = (canvas, floors) => {
     const disc=ctx.createLinearGradient(0,-.34,0,.34);
     disc.addColorStop(0,'#fff1ac');disc.addColorStop(1,sun);
     ctx.fillStyle=disc;ctx.beginPath();ctx.arc(0,0,.34,0,7);ctx.fill();
-    ctx.rotate(p*Math.PI*.4+opening*.65+x*.1);
-    ctx.strokeStyle=ink;ctx.globalAlpha=.32;ctx.lineWidth=.002;
-    for(const r of [.39,.46]){
-      ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke();
-    }
-    for(let i=0;i<60;i++){
-      ctx.rotate(Math.PI/30);
-      ctx.beginPath();ctx.moveTo(0,.405);ctx.lineTo(0,i%12===0 ? .486 : .425);ctx.stroke();
-      if(i%12===0){
-        ctx.fillStyle=ink;ctx.beginPath();ctx.arc(0,.46,.012,0,7);ctx.fill();
-      }
-    }
     ctx.restore();
     // Layered ridges, with a different parallax distance for each plane.
     ctx.fillStyle=ink;
@@ -152,18 +115,34 @@ window.createFolio = (canvas, floors) => {
       ctx.bezierCurveTo(.42,-.24+a-lift,.21,-.41+a-lift,0,-.09+a);
       ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle='#785b3c60';ctx.lineWidth=.0025;ctx.stroke();ctx.restore();
     }
+    const shadow=ctx.createRadialGradient(0,.23,.04,0,.23,1.05);
+    shadow.addColorStop(0,'#14281e66');shadow.addColorStop(1,'#14281e00');
+    ctx.save();ctx.scale(1,.42);ctx.fillStyle=shadow;ctx.fillRect(-1.2,-.85,2.4,2.25);ctx.restore();
     for(const side of [-1,1]){
       leaf(side,.135,ink);
       for(let i=10;i>=0;i--)leaf(side,i*.011,i%2?'#ebd8b3':'#fff9e9',.04*(1-i/10));
       ctx.save();ctx.scale(side,1);ctx.strokeStyle='#75593555';ctx.lineWidth=.004;
+      const paper=ctx.createLinearGradient(0,0,.94,0);
+      paper.addColorStop(0,'#b39870');paper.addColorStop(.075,'#eee1c6');
+      paper.addColorStop(.48+x*.45*side,'#fffff7');paper.addColorStop(1,'#f0e6d1');
+      leaf(1,0,paper,.04);
       for(let j=0;j<11;j++){
         const v=j*.029;
         ctx.beginPath();ctx.moveTo(.08,-.126+v);ctx.bezierCurveTo(.27,-.32+v,.43,-.2+v,.70+v*.36,-.31+v);ctx.stroke();
       }
       ctx.restore();
     }
+    ctx.fillStyle='#a35036';
+    ctx.beginPath();ctx.moveTo(.47,-.29);ctx.lineTo(.524,-.294);
+    ctx.quadraticCurveTo(.60,-.02,.68,.335+y*.045);
+    ctx.lineTo(.644,.303);ctx.lineTo(.62,.345+y*.045);
+    ctx.quadraticCurveTo(.55,.04,.47,-.29);ctx.fill();
     const turn=Math.PI*(opening>.012&&index===0 ? .62*opening : p%1);
-    if(Math.sin(turn)>.015)leaf(Math.cos(turn),0,'#fffbed',.05+.58*Math.sin(turn));
+    if(Math.sin(turn)>.015){
+      const fold=ctx.createLinearGradient(0,0,Math.cos(turn)||.01,0);
+      fold.addColorStop(0,'#c8b391');fold.addColorStop(.4,'#fffef3');fold.addColorStop(1,'#ead8b8');
+      leaf(Math.cos(turn),0,fold,.05+.58*Math.sin(turn));
+    }
     ctx.restore();
     if(!still&&(opening>.01||Math.abs(index-p)>.001||Math.abs(x-tx)+Math.abs(y-ty)>.002))request();
   }
@@ -175,6 +154,6 @@ window.createFolio = (canvas, floors) => {
     overview(){show(index)},
     highlight(id){if(id)show(Number(id)-1)},
     select(id){show(Number(id)-1)},
-    pause(value){paused=value;air.classList.toggle('paused',value);if(value){flight.forEach(a=>a.cancel());cancelAnimationFrame(frame);frame=0}else request()}
+    pause(value){paused=value;air.classList.toggle('paused',value);if(value){cancelAnimationFrame(frame);frame=0}else request()}
   };
 };

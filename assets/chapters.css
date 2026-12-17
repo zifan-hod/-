@@ -281,3 +281,88 @@ body .library-shell .library-mark{position:static;font-size:20px;padding:3px}
 #app #page-bank #practiceWorkspace>header{background:none}
 #app #page-history .archive-ratios{background:var(--chapter-paper)}
 #app .page :is(.study-course-row,.archive-trend,.growth-report,.archive-journal,.practice-record-row){border-radius:10px}
+
+/* A single memory surface, shared by the inline panel and its native dialog. */
+#personalArchive .knowledge-brain{
+ --rule:#e4f5ee38;--ink-2:#c0d5cc;color-scheme:dark;color:#f3f7ef;
+ background:radial-gradient(ellipse at 30% 40%,#315950,transparent 63%),linear-gradient(130deg,#193734,#102527);
+ border:1px solid #264740;border-radius:22px;padding:clamp(14px,2vw,28px);
+ margin-block:26px;box-sizing:border-box
+}
+#personalArchive .knowledge-brain .archive-heading{margin:0;align-items:center;gap:10px}
+#personalArchive .knowledge-brain h3{color:inherit;margin:0;font:500 22px/1.45 var(--chapter-face)}
+#personalArchive .knowledge-brain :is(small,summary){color:#d1e2da;font-size:13px}
+#personalArchive .knowledge-brain .memory-layout{background:none;border:0;margin-block:12px;border-radius:14px;gap:12px}
+#personalArchive .knowledge-brain .memory-space{background:radial-gradient(closest-side,#aac79810,transparent)}
+#personalArchive .knowledge-brain .memory-inspector{
+ border:1px solid #eafff72b;background:#f0fff80b;backdrop-filter:blur(16px);
+ border-radius:16px;padding:16px;box-sizing:border-box;scrollbar-width:thin
+}
+#personalArchive .knowledge-brain :is(select,button:not([data-topic]),input[type=date]){
+  margin:0;min-width:0;max-width:100%;font-size:13px;border:1px solid #e4f3e335;
+  color:#f3f8f1;background:#ecfff40e;border-radius:9px;padding:8px 11px;min-height:40px
+}
+#personalArchive .knowledge-brain select option{background:#1a3634;color:white}
+#personalArchive .knowledge-brain :is(button.memory-enter,button.memory-play){color:#19352f;background:#e6ecdc}
+#personalArchive .knowledge-brain .memory-tools{margin:0;gap:8px;min-width:0}
+#personalArchive .knowledge-brain .memory-tools:not([hidden]){padding:10px;border:1px solid #ecffed22;border-radius:14px;background:#eefcf109}
+#personalArchive .knowledge-brain .memory-range{box-sizing:border-box;accent-color:#eec58d;margin:6px 0;width:100%;cursor:pointer}
+#personalArchive .knowledge-brain .memory-options{margin:6px 0}
+#personalArchive .knowledge-brain summary{padding:5px 0;cursor:pointer}
+#personalArchive .knowledge-brain .memory-quick{display:inline-block;margin:6px 18px 0 0}
+#personalArchive .knowledge-brain .memory-counts{display:inline-block;vertical-align:top;max-width:100%}
+#personalArchive .knowledge-brain .memory-counts[open]{display:block}
+#personalArchive .knowledge-brain .memory-inspector strong{font-size:15px;color:#f3d5a6}
+#personalArchive .knowledge-brain .memory-inspector p{line-height:1.8;font-size:14px}
+#personalArchive .knowledge-brain .memory-inspector .memory-entry{margin-top:6px;text-align:left}
+#personalArchive .knowledge-brain button:not([data-topic]):enabled:hover{border-color:#fff9;box-shadow:0 0 0 3px #f0fff415}
+#personalArchive .knowledge-brain :focus-visible{outline-color:#f4c588}
+@media(max-width:850px){
+ #personalArchive .knowledge-brain .memory-inspector{max-height:245px;padding:12px}
+ #personalArchive .knowledge-brain .memory-tools>select{flex:1 1 110px}
+ #personalArchive .knowledge-brain .archive-heading select{max-width:100%}
+ #personalArchive .knowledge-brain :is(select,button:not([data-topic])){min-height:44px}
+}
+/* Only the current collection participates in layout. */
+#page-bank[data-source=local]>:is(.editorial-heading,.bank-tip,.bank-filter,#bankTabs,#bankList,#luoguJudgePanel,#bankCheckPanel),
+#page-bank[data-source=external]>#practiceWorkspace{display:none!important}
+#page-bank .bank-switch{display:flex;align-items:center;gap:6px;padding-bottom:12px;flex-wrap:wrap;border-bottom:1px solid var(--chapter-line)}
+#page-bank .bank-switch button{font:inherit;font-size:14px;color:var(--chapter-ink);border:0;background:none;border-radius:9px;padding:10px 16px;cursor:pointer}
+#page-bank .bank-switch button[aria-pressed=true]{background:var(--chapter-ink);color:var(--chapter-paper)}
+#app #page-bank .bank-switch .btn{font-size:13px;padding:8px 12px}
+#app #page-bank #bankPractice{margin:0 0 0 auto}
+#page-bank #practiceWorkspace>header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border:0;padding:16px 0 0;margin:0}
+#page-bank #practiceWorkspace>header h2{font:500 21px var(--chapter-face)}
+#page-bank #practiceWorkspace>.practice-actions{margin:6px 0}
+#page-bank #practiceWorkspace .practice-filters{padding:0;border:0;background:transparent}
+#page-bank #practiceRecordList{grid-template-columns:minmax(0,1fr);gap:0;counter-reset:exercise}
+#page-bank #practiceRecordList .practice-record-row{
+ counter-increment:exercise;grid-template-columns:32px minmax(0,1fr) auto auto;gap:4px 18px;
+ padding:16px 12px;background:transparent;box-shadow:none;translate:none;
+ border:0;border-top:1px solid var(--chapter-line);border-radius:0;align-items:center
+}
+#practiceRecordList article::before{content:counter(exercise,decimal-leading-zero);grid-area:1/1/3/2;font:17px Georgia;color:var(--chapter-tone)}
+#page-bank #practiceRecordList .practice-record-title{grid-area:1/2;justify-content:flex-start;gap:10px}
+#page-bank #practiceRecordList .practice-record-row>p{grid-column:2;border:0;padding:0;margin:0;opacity:.86}
+#page-bank #practiceRecordList .practice-record-row>button{grid-area:1/4/3/5}
+#page-bank #practiceRecordList .practice-record-row>details{grid-area:1/3/3/4}
+#page-bank #practiceRecordList .practice-record-row>details[open]{grid-area:auto/2/auto/-1}
+#page-bank #practiceRecordList .practice-record-row:is(:hover,:focus-within){background:var(--chapter-paper)}
+#page-bank #practiceRecordList [data-state=new] .practice-record-title span{color:inherit;opacity:.7;background:none;padding:0}
+#page-bank #practiceRecordList [data-state=review]{box-shadow:inset 3px 0 #bf7a38}
+@container records (max-width:780px){
+ #page-bank #practiceRecordList .practice-record-row{grid-template-columns:minmax(0,1fr) auto;padding:15px 2px;gap:9px}
+ #practiceRecordList article::before{display:none}
+ #page-bank #practiceRecordList .practice-record-title{grid-area:1/1/2/-1}
+ #page-bank #practiceRecordList .practice-record-row>p{grid-column:1/-1}
+ #page-bank #practiceRecordList .practice-record-row>button{grid-area:3/2}
+ #page-bank #practiceRecordList .practice-record-row>details{grid-area:3/1}
+ #page-bank #practiceRecordList .practice-record-row>details[open]{grid-area:4/1/5/-1}
+}
+@media(max-width:560px){#app #page-bank #bankPractice{margin:0}#page-bank .bank-switch{display:grid;grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){
+ .memory-inspector [aria-live]>p:first-of-type,.memory-options[open] .memory-tools,.memory-counts[open] small{animation:glass-in .26s ease-out}
+ #page-bank .bank-switch button{transition:color .2s,background .2s}
+ #page-bank #practiceRecordList article{transition:background .2s}
+ @keyframes glass-in{from{opacity:0;transform:translateY(5px);filter:blur(3px)}}
+}

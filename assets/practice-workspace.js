@@ -2,13 +2,29 @@
 (() => {
   'use strict';const page=document.getElementById('page-bank');if(!page)return;
   const host=document.createElement('section');host.className='practice-workspace';host.id='practiceWorkspace';host.innerHTML=`
-  <header><h2>站内练习</h2><p>答对一次不会直接标为已掌握。</p></header>
+  <header><h2>练习记录</h2><p>答对一次不会直接标为已掌握。</p></header>
   <div class="practice-actions"><span id="practiceRecordScope">正在确认账号…</span><button id="practiceRecordsReload" type="button">重新读取</button><button id="practiceRecordsRetry" type="button" hidden>重试待确认保存</button></div><p id="practiceRecordsStatus" role="status"></p>
   <div class="practice-filters"><label>查找题目<input id="practiceRecordSearch" type="search" placeholder="题目名称或内容"></label><label>知识点<select id="practiceRecordKnowledge"><option value="">全部知识点</option></select></label><label>难度<select id="practiceRecordDifficulty"><option value="">全部难度</option><option value="easy">入门</option><option value="medium">进阶</option><option value="hard">挑战</option></select></label><label>查看范围<select id="practiceRecordView"><option value="all">全部站内题</option><option value="retry">待复习</option><option value="history">曾经做错</option></select></label></div>
   <p id="practiceRecordSummary"></p><div id="practiceRecordList"></div>
   <details class="practice-drafts"><summary>针对错题，生成下一次练习的草稿</summary><p>草稿先检查结构、知识关联和重复变体。候选答案尚需独立核验，不会自动进入正式题库或计入掌握度。</p><div class="practice-actions"><label>来源错误作答<select id="practiceDraftSource"></select></label><button id="practiceDraftGenerate" type="button">生成待核验草稿</button></div><p id="practiceDraftStatus" role="status"></p><div id="practiceDraftList"></div></details>
   <p class="practice-footnote">外部平台的做题结果需手动登记，与站内作答分开统计。</p>`;
-  page.prepend(host);let config=null,state=null,exercises=[],epoch=0,busy=false;
+  page.prepend(host);
+  const switcher=document.createElement('nav');
+  switcher.className='bank-switch';switcher.setAttribute('aria-label','题库来源');
+  const local=document.createElement('button'),external=document.createElement('button');
+  local.textContent='站内练习';external.textContent='外部题库';
+  const shortcuts=page.querySelector('#bankPractice').parentElement;
+  switcher.append(local,external);page.prepend(switcher);
+  function chooseSource(outside){
+    page.dataset.source=outside?'external':'local';
+    local.setAttribute('aria-pressed',String(!outside));
+    external.setAttribute('aria-pressed',String(outside));
+  }
+  local.onclick=()=>chooseSource(false);external.onclick=()=>chooseSource(true);
+  switcher.append(page.querySelector('#bankPractice'),page.querySelector('#bankMistakes'));
+  shortcuts.hidden=true;
+  chooseSource(false);
+  let config=null,state=null,exercises=[],epoch=0,busy=false;
   const $=id=>document.getElementById(id),model=window.ZhiliaoPracticeModel,knowledge=window.ZhiliaoKnowledgeCenter;
   const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node};
   const time=value=>new Date(value).toLocaleString('zh-CN');
@@ -38,7 +54,7 @@
     $('practiceRecordSummary').textContent='本次读取 '+state.attempts.length+' 次作答 · 已判断 '+judged.length+' 次 · 正确率 '+(judged.length?Math.round(correct*100/judged.length)+'%':'未评估')+' · 待确认 '+(state.attempts.length-judged.length)+' 次';
     $('practiceRecordList').replaceChildren(...visible.map(g=>{
       const article=el('article',null,'practice-record-row'),header=el('div',null,'practice-record-title');header.append(el('h3',g.exercise.title),el('span',g.needsReview?'待复习':g.attempts.length?'已有练习记录':'尚未作答'));
-      const info=el('p',(g.knowledge_ids.map(id=>knowledge.getNode(id).name).join(' / ')||'知识点待明确关联')+' · '+({easy:'入门',medium:'进阶',hard:'挑战'}[g.exercise.difficulty]||'未标难度')+' · 历史错误 '+g.wrongCount+' 次 · 关联复习 '+g.reviewCount+' 次');article.append(header,info);
+      const info=el('p',(g.knowledge_ids.map(id=>knowledge.getNode(id).name).join(' / ')||'知识点待明确关联')+' · '+({easy:'入门',medium:'进阶',hard:'挑战'}[g.exercise.difficulty]||'未标难度')+' · 历史错误 '+g.wrongCount+' 次 · 关联复习 '+g.reviewCount+' 次');article.dataset.state=g.needsReview?'review':g.attempts.length?'done':'new';article.append(header,info);
       if(exercises.some(e=>String(e.id)===String(g.exercise.id))){const button=el('button',g.needsReview?'复习这道题':'进入练习');button.type='button';button.dataset.practiceExercise=g.exercise.id;button.onclick=()=>config.open(g.exercise.id,g.needsReview?String(g.latestJudged.id):null);article.append(button)}else article.append(el('p','原题当前未在目录中，历史快照仍保留。'));
       const history=el('details');history.append(el('summary','逐次答案与复习历史（'+g.attempts.length+'）'));
       const past=g.attempts.slice().reverse();let rendered=0;const more=el('button','加载更早记录');more.type='button';
