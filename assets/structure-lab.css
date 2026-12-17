@@ -1,0 +1,43 @@
+#zhiliao-hanoi{--foreground:var(--text-main,#292e28);--background:var(--surface,#fff);--border:var(--stroke,#dddcd4);--muted:var(--surface-soft,#f0f3f1);--muted-foreground:var(--text-muted,#606d65);--viz-series-1:#354b3d;--primary-foreground:#fff;--accent:#e6ede7;--accent-foreground:#24392b}
+#compilerHelp[hidden]{display:none}
+#zhiliao-hanoi .zh-code-line::before{content:attr(data-line);display:inline-block;min-width:2em;user-select:none;color:var(--muted-foreground)}
+#zhiliao-hanoi .hanoi-reference-code{max-height:none;white-space:pre-wrap;overflow-wrap:anywhere}
+#zhiliao-hanoi #hanoiReference{margin-top:18px}
+:root[data-theme="dark"] #zhiliao-hanoi{--viz-series-1:#b4d3bb;--primary-foreground:#1c201e;--accent:#35473a;--accent-foreground:#e7e7de}
+#zhiliao-hanoi .viz-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+#zhiliao-hanoi .form-label{display:block}
+#zhiliao-hanoi .btn-primary{background:var(--viz-series-1);color:var(--primary-foreground);border-color:var(--viz-series-1)}
+#zhiliao-hanoi .text-small{font-size:13px}
+#zhiliao-hanoi h3{font-size:16px;margin:0 0 8px}
+#zhiliao-hanoi p{color:var(--muted-foreground)}
+#zhiliao-hanoi .zh-codeblock{max-height:none;overflow:visible;background:var(--muted);padding:10px 0}
+#zhiliao-hanoi .zh-readout{min-height:3em;color:var(--foreground)}
+#zhiliao-hanoi .zh-layout>section{margin:0;background:var(--background);color:var(--foreground);box-shadow:none;border-color:var(--border)}
+@media(pointer:coarse){#zhiliao-hanoi button,#zhiliao-hanoi select{min-height:44px}}
+
+#zhiliao-hanoi{color:var(--foreground)}
+#zhiliao-hanoi [hidden]{display:none!important}
+#zhiliao-hanoi .zh-controls,#zhiliao-hanoi #zh-scene,#zhiliao-hanoi .zh-readout,#zhiliao-hanoi #zh-code{margin-top:calc(15px*1)}
+#zhiliao-hanoi .zh-controls{padding-right:0}
+#zhiliao-hanoi .zh-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:calc(15px*1.5)}
+#zhiliao-hanoi .zh-towers{display:flex;gap:12px;align-items:flex-end;height:214px}
+#zhiliao-hanoi .zh-tower{flex:1;min-width:0;text-align:center}
+#zhiliao-hanoi .zh-rod{height:170px;position:relative;border-bottom:3px solid var(--border)}
+#zhiliao-hanoi .zh-rod::before{content:"";position:absolute;width:3px;background:var(--border);height:150px;bottom:0;left:calc(50% - 1px)}
+#zhiliao-hanoi .zh-disk{position:absolute;height:28px;left:50%;transform:translateX(-50%);background:color-mix(in srgb,var(--viz-series-1) 24%,var(--background));color:var(--foreground);display:grid;place-items:center;border-radius:4px;transition:bottom 250ms ease,width 250ms ease}
+#zhiliao-hanoi .zh-disk.zh-moved{background:var(--viz-series-1);color:var(--primary-foreground)}
+#zhiliao-hanoi .zh-tower-label{margin-top:8px}
+#zhiliao-hanoi .zh-frames{display:flex;flex-direction:column;gap:5px;min-height:170px;margin-top:8px}
+#zhiliao-hanoi .zh-frame{padding:7px 8px;background:var(--muted);color:var(--foreground);overflow-wrap:anywhere;border-left:3px solid transparent}
+#zhiliao-hanoi .zh-frame.zh-top{background:var(--accent);color:var(--accent-foreground);border-left-color:var(--viz-series-1)}
+#zhiliao-hanoi .zh-frame small{display:block;font-size:inherit;color:inherit}
+#zhiliao-hanoi .zh-code-line{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:3px 8px;color:var(--muted-foreground)}
+#zhiliao-hanoi .zh-code-line.zh-active{background:var(--accent);color:var(--accent-foreground)}
+#zhiliao-hanoi .zh-codeblock{margin:0;margin-top:8px;font-family:ui-monospace,Consolas,monospace}
+#zhiliao-hanoi .zh-stackbox{display:flex;flex-direction:column-reverse;gap:8px;min-height:190px;justify-content:flex-start;padding-top:16px;padding-bottom:8px;border-bottom:2px solid var(--border);max-width:300px}
+#zhiliao-hanoi .zh-item{background:color-mix(in srgb,var(--viz-series-1) 22%,var(--background));color:var(--foreground);padding:10px 16px;text-align:center}
+#zhiliao-hanoi .zh-queuebox{display:flex;gap:8px;min-height:110px;align-items:center;flex-wrap:wrap}
+#zhiliao-hanoi .zh-empty{color:var(--muted-foreground);padding:12px 0}
+#zhiliao-hanoi .zh-status{display:flex;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+@media(max-width:560px){#zhiliao-hanoi .zh-layout{grid-template-columns:1fr}#zhiliao-hanoi .zh-controls{padding-right:0}#zhiliao-hanoi .zh-towers{height:195px}}
+@media(prefers-reduced-motion:reduce){#zhiliao-hanoi .zh-disk{transition:none}}

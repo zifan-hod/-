@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>知了 · 人文阅读</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/library-reader.css?v=p3g-1">
+<script src="assets/knowledge-registry.js?v=p21-1" defer></script><script src="assets/knowledge-graph.js" defer></script><script src="assets/knowledge-center.js?v=1" defer></script><script src="assets/cloud-config.js?v=env-switch-1" defer></script><script src="assets/cloud-client.js?v=p3f-1" defer></script><script src="assets/library-storage.js?v=p3g-1" defer></script><script src="assets/library-formats.js?v=2" defer></script><script src="assets/reading-notes.js?v=p3f-1" defer></script><script src="assets/reading-drawer.js?v=1" defer></script><script src="assets/reading-history.js?v=p3f-1" defer></script><script src="assets/reading-footprints.js?v=p3f-1" defer></script><script src="assets/library-reader.js?v=p3g-2" defer></script><link rel="stylesheet" href="assets/chapters.css?v=motion-1"></head>
+<body><main class="library-shell">
+<header class="library-heading"><div><p class="eyebrow">04 / READING & REFLECTION</p><h1>把值得读的书，留在身边。</h1><p>一页书，一点思考。让阅读成为日常。</p></div><span class="library-mark" aria-hidden="true">知</span></header>
+<section class="shelf-tools" aria-label="管理我的书架"><div><h2>我的云端书架 <span id="bookCount"></span></h2><p id="accountState">正在连接个人书架…</p></div><div class="actions"><button id="login" type="button" hidden>登录账号</button><button id="showHistory" type="button" disabled>阅读足迹</button><button id="refresh" type="button">刷新</button><label class="import-button" for="bookFiles">＋ 导入电子书</label><input id="bookFiles" type="file" accept=".pdf,.epub,.txt" multiple disabled></div></section>
+<p class="storage-note">书籍保存在登录账号的私有云空间，可在其他设备登录后继续阅读。支持 PDF、EPUB 文本与 TXT，单本不超过 50 MB。</p>
+<p id="historyWarning" role="status" hidden></p><p id="libraryStatus" class="status" role="status" aria-live="polite"></p><button id="retryUpload" hidden type="button">重试未完成的上传</button>
+<div class="shelf-index"><label class="search-label" for="bookSearch">查找书名<input id="bookSearch" type="search" placeholder="在自己的藏书中查找" autocomplete="off"></label>
+<label>文件格式<select id="bookFormat"><option value="">全部格式</option><option value="epub">EPUB</option><option value="txt">TXT</option><option value="pdf">PDF</option></select></label>
+<label>排列顺序<select id="bookOrder"><option value="recent">最近入藏</option><option value="title">按书名</option></select></label>
+<output id="matchCount" aria-live="polite"></output></div>
+<section id="bookGrid" class="book-grid" aria-label="个人电子书"></section><div id="libraryEmpty" class="empty-state" hidden><span aria-hidden="true">册</span><h2>给自己留一处阅读的地方。</h2><p>登录后导入第一本书，书籍和保存的阅读位置会跟随你的账号。</p></div>
+<footer class="library-footer"><span>知了 · 保持好奇，持续生长</span><a href="书架/index.html" target="_blank" rel="noopener">查看原交互书架 ↗</a></footer></main>
+<section id="reader" class="reader" hidden aria-label="电子书阅读器"><div class="reader-dock" id="readerDock">
+<header class="reader-toolbar" id="readerBar">
+<button id="closeReader" type="button" title="返回书架" aria-label="返回书架"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+<h2 id="readingTitle" tabindex="-1"></h2>
+<button type="button" id="readerContents" hidden aria-controls="readingPanel" aria-expanded="false">目录</button>
+<button type="button" id="readerTools" aria-expanded="false" aria-controls="readingPanel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4Z"/></svg>书签与进度</button>
+<button id="openReadingNotes" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h10M4 4v16h16v-9M10 14l1-4 8-8 3 3-8 8Z"/></svg>笔记</button>
+<button id="paperMode" type="button" aria-pressed="false">夜读</button>
+<button type="button" id="foldReader" aria-label="收起阅读工具" title="收起阅读工具"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+</header>
+<button id="restoreReader" type="button" hidden aria-label="展开阅读工具" title="展开阅读工具"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+<nav class="reading-controls" id="readingPanel" hidden aria-label="阅读工具">
+<div id="readerEntries" hidden>
+<label for="jumpPdf">跳至页码</label> <input id="jumpPdf" type="number" min="1" max="100000" value="1"> <button type="button" id="jumpPdfButton">前往</button>
+<p id="outlineStatus" role="status"></p><div id="pdfOutline"></div>
+<small>跳转会重新打开原文，请先保存浏览器内的批注。</small></div>
+<div class="reader-group"><button id="prevChapter" type="button">上一章</button><select id="chapterSelect" aria-label="选择章节"></select><button id="nextChapter" type="button">下一章</button><label id="fontControl">字号 <input id="fontSize" type="range" min="16" max="26" value="19"></label>
+<div id="pdfPageLabel" hidden><label for="pdfPage">要保存的页码</label><input id="pdfPage" type="number" min="1" max="100000" value="1"><button id="locatePage" type="button">前往</button></div></div>
+<p id="readerHint" class="reader-hint"></p>
+<div class="reader-group"><button type="button" id="checkProgress">检查云端进度</button><button id="saveProgress" type="button">保存阅读位置</button><button id="retrySave" type="button" hidden>重试保存</button><button id="saveBookmark" type="button">保存书签</button><button id="gotoBookmark" type="button" disabled>返回书签</button><button id="retryBookmark" type="button" hidden>重试同步书签</button></div>
+<p id="bookmarkStatus" class="reader-hint" role="status"></p>
+<button id="readingClock" type="button" title="点击开始或继续计时，连续两分钟无操作会暂停">计时暂停</button>
+</nav>
+<aside id="syncChoice" hidden aria-label="阅读位置有更新"><p id="syncDetail" role="status"></p><button id="keepPosition" type="button">保留当前位置</button><button id="takePosition" type="button">前往云端位置</button></aside>
+<span id="saveState" role="status"></span>
+</div><div id="readingScroll" class="reading-scroll"><article id="readingText" class="reading-text"></article></div><iframe id="pdfViewer" title="PDF 原文阅读" hidden></iframe></section>
+<dialog id="readingNotes" aria-labelledby="noteHeading">
+<header><h2 id="noteHeading">阅读笔记</h2><button id="closeReadingNotes" type="button">关闭 ×</button></header>
+<form id="noteEditor"><fieldset id="noteFields">
+<label for="noteQuote">原文摘录 · 可选中文字后打开笔记</label>
+<textarea id="noteQuote" rows="3" maxlength="2000" placeholder="也可手动输入摘录"></textarea>
+<label for="noteThought">我的思考</label><textarea id="noteThought" rows="4" maxlength="4000" placeholder="这一段让你想到什么？"></textarea>
+<label for="noteTopic">关联知识点（可选）</label><input id="noteTopic" type="search" autocomplete="off" placeholder="搜索名称或知识 ID">
+<div id="noteOptions"></div><div id="noteTags"></div>
+<button id="noteSubmit" type="submit">保存笔记</button><button id="noteCancel" type="button" hidden>取消编辑</button>
+</fieldset></form><p id="noteMessage" role="status"></p>
+<h3>本书笔记</h3><input id="noteSearch" type="search" aria-label="搜索本书笔记" placeholder="搜索摘录、思考或知识点"><div id="noteList"></div>
+</dialog><dialog id="readingHistory" aria-labelledby="footprintTitle">
+<header><h2 id="footprintTitle">阅读足迹</h2><button id="refreshHistory" type="button">重新读取</button><button id="closeHistory" type="button">关闭 ×</button></header>
+<p>操作正文或点击计时按钮后开始估算。离开页面、打开笔记或两分钟无操作会暂停。PDF 内部操作无法持续检测，可点击计时按钮继续。</p>
+<p>从启用足迹后开始记录，不从旧进度推算时长。笔记按篇统计，包含已有笔记。</p>
+<p role="status" id="historyMessage"></p><div id="historyBody"></div></dialog></body></html>

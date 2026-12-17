@@ -1,0 +1,118 @@
+:root{font-family:"Microsoft YaHei",system-ui,sans-serif;color:#2d4138;background:#f4f1e9;color-scheme:light}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}button,input,select{font:inherit}button,.import-button{cursor:pointer;border:1px solid #64765c35;border-radius:8px;background:#fffc;color:#31483c;padding:9px 14px;font-size:13px}button:hover,.import-button:hover{background:#fff}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.import-button:focus-within{outline:2px solid #8b7951;outline-offset:3px}.library-shell{max-width:1160px;margin:auto;padding:36px 36px 20px}.library-heading{display:flex;justify-content:space-between;gap:20px;padding-bottom:24px;border-bottom:1px solid #68765b25}.eyebrow{font-size:10px;letter-spacing:.16em;color:#7c816f}.library-heading h1{font:clamp(25px,3vw,38px)/1.5 Georgia,"Songti SC",serif;font-weight:400;margin:14px 0}.library-heading p:last-child{font-size:13px;color:#758075;line-height:1.8}.library-mark{margin-top:20px;background:#3f5748;color:#fbf7ea;border-radius:12px;display:grid;place-items:center;width:50px;height:58px;font:28px Georgia,serif;flex-shrink:0}.shelf-tools{display:flex;justify-content:space-between;gap:15px;align-items:center;margin:25px 0 12px;flex-wrap:wrap}.shelf-tools h2{font-size:17px;font-weight:500;margin:0}.shelf-tools p,.storage-note{font-size:11px;line-height:1.9;color:#798173}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.import-button{background:#405747;color:#fff}.import-button:hover{background:#536b56}.import-button.is-disabled{opacity:.45;pointer-events:none}#bookFiles{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.search-label{display:block;font-size:11px;color:#6c7868;margin:24px 0}.search-label input{display:block;width:min(100%,340px);margin-top:8px;padding:10px 12px;border:1px solid #64765c30;border-radius:8px;background:#fffa;color:#31483c}.status{min-height:20px;font-size:12px;line-height:1.8;color:#6c765f}.status.is-error{color:#925442}.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:30px 25px;margin:30px 0 45px}.book-card{min-width:0}.book-cover{display:flex;flex-direction:column;justify-content:space-between;position:relative;width:100%;height:215px;text-align:left;padding:22px 17px 20px 23px;border:0;border-radius:3px 9px 9px 3px;background:var(--cover,#536850);color:#faf8ef;box-shadow:4px 7px 12px #34432c18;transition:transform .18s}.book-cover:before{content:"";position:absolute;left:8px;inset-block:0;border-left:1px solid #ffffff30;border-right:1px solid #0001;width:3px}.book-cover:hover{transform:translateY(-4px);background:var(--cover)}.book-cover strong{font:19px/1.6 Georgia,"Songti SC",serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.book-cover small{font-size:9px;letter-spacing:.14em;opacity:.7}.book-card>p{font-size:11px;color:#7a8174;line-height:1.8;margin:10px 0;overflow-wrap:anywhere}.empty-state{text-align:center;padding:50px 15px;color:#75816e}.empty-state>span{font:50px Georgia,serif;color:#a7ac94}.empty-state h2{font:22px Georgia,serif;font-weight:400;color:#536650}.empty-state p{font-size:12px;line-height:2}.library-footer{border-top:1px solid #68765b25;padding-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:10px;color:#7e8576}.library-footer a{color:inherit}.reader{position:fixed;inset:0;z-index:10;background:#f7f4ed;display:flex;flex-direction:column}.reader-toolbar{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #68765b25;flex-wrap:wrap}.reader-toolbar h2{font-size:15px;font-weight:500;margin:0;flex:1;min-width:90px;overflow-wrap:anywhere}.reader-toolbar span{font-size:10px;color:#7a806e;max-width:220px}.reading-controls{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 15px;flex-wrap:wrap}.reading-controls select{max-width:220px;padding:8px;border:1px solid #64765c30;border-radius:7px;background:#fff9}.reading-controls label{font-size:11px;color:#76806e;display:flex;align-items:center;gap:6px}#pdfPage{width:80px;padding:8px;border:1px solid #64765c30;border-radius:6px}.reader-hint{margin:0 20px 8px;text-align:center;font-size:10px;color:#7c8374}.reading-scroll{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}.reading-text{max-width:760px;margin:auto;padding:35px 32px 100px;font:19px/2.1 Georgia,"Songti SC",serif;white-space:pre-wrap;overflow-wrap:anywhere;color:#39463c}#pdfViewer{flex:1;min-height:0;width:100%;border:0}.actions a{font-size:11px;color:#76816f}@media(max-width:600px){.library-shell{padding:22px 16px}.library-mark{display:none}.library-heading h1{font-size:25px}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px}.book-cover{height:190px;padding:19px 13px 16px 19px}.book-cover strong{font-size:17px}.reader-toolbar{padding:10px;gap:7px}.reader-toolbar button{font-size:11px;padding:8px}.reader-toolbar h2{font-size:13px}.reading-text{padding:20px 18px 70px}.reading-controls{gap:6px}.reading-controls select{max-width:150px}.reading-controls button{padding:8px;font-size:11px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body.reader-open{overflow:hidden}.reader{height:100dvh;width:100%;overscroll-behavior:none}.reader-toolbar{padding-top:max(12px,env(safe-area-inset-top));padding-inline:max(14px,env(safe-area-inset-left))}#bookmarkStatus{padding-top:5px}#gotoBookmark{white-space:nowrap}
+#readingNotes{margin:0 0 0 auto;width:min(460px,100vw);height:100dvh;max-width:100vw;max-height:100dvh;border:0;padding:0 24px 36px;background:#faf8f2;color:#243e35;overflow:auto;overscroll-behavior:contain;box-shadow:-12px 0 60px #17291e24}
+#readingNotes::backdrop{background:#19271933}
+#readingNotes header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#faf8f2;z-index:1}
+#readingNotes h2,#readingNotes h3{font-family:Georgia,SimSun,serif;font-weight:500}
+#readingNotes fieldset{border:0;padding:0;margin:0;min-width:0}
+#readingNotes label,#noteList small{display:block;font-size:13px;color:#586f63;margin:12px 0 6px}
+#readingNotes textarea,#readingNotes input{width:100%;font:inherit;font-size:16px;line-height:1.65;padding:10px;border:1px solid #65745d44;background:#fffefa;color:inherit;border-radius:8px;resize:vertical}
+#readingNotes button{margin:4px 6px 4px 0;font-size:13px}
+#readingNotes #noteSubmit{background:#294d41;color:white;padding:10px 20px}
+#noteMessage{font-size:13px}
+#noteList article{border-top:1px solid #374c332b;margin-top:18px;padding:8px 0;overflow-wrap:anywhere}
+#noteList p,#noteList blockquote{white-space:pre-wrap;line-height:1.8}
+#noteList blockquote{border-left:2px solid #b1996b;margin:12px 0;padding-left:16px;color:#536154}
+#readingHistory{width:min(740px,95vw);max-height:90dvh;overflow:auto;border:1px solid #65745d40;border-radius:16px;padding:0 clamp(16px,4vw,36px) 28px;background:#faf8f2;color:#263f35}
+#readingHistory::backdrop{background:#19271955;backdrop-filter:blur(5px)}
+#readingHistory header,#historyBody article{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#readingHistory header{position:sticky;top:0;background:#faf8f2;border-bottom:1px solid #65745d40}
+#readingHistory h2,#readingHistory h3{font:normal 22px Georgia,SimSun,serif;flex:1}
+#readingHistory h3{font-size:18px;margin-top:30px}
+#readingHistory p,#historyBody small,#readingClock{font-size:12px;line-height:1.7;color:#526c5e}
+#readingClock{background:transparent;border:0}
+#historyBody dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:18px 6px;padding:20px 0;border-block:1px solid #64765c35}
+#historyBody dt{font-size:12px;color:#536957}
+#historyBody dd{margin:5px 0 0;font:20px Georgia,SimSun,serif}
+.footprint-week div{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;font:13px/2 Georgia,SimSun,serif}
+.footprint-week span:first-of-type,.footprint-week i{height:7px;display:block;border-radius:8px;background:#e7e6da}
+.footprint-week i{background:#54735e}
+#historyBody article{padding:14px 0;border-top:1px solid #64765c35}
+#historyBody article div{flex:1 1 180px;overflow-wrap:anywhere}
+#historyBody small{display:block}
+#historyBody details{margin:18px 0;font-size:14px}
+#historyBody summary{cursor:pointer;padding:12px 0}
+#historyBody ol{padding-left:20px;overflow-wrap:anywhere;line-height:1.9}
+.footprint-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0;text-align:center}
+.footprint-calendar span{background:#edece4;padding:6px 0;min-height:48px;border-radius:5px}
+.footprint-calendar .active-day{background:#385849;color:white}
+#historyBody .active-day small{color:inherit;font-size:10px}
+
+.shelf-index{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin:26px 0;border-block:1px solid #425d4826;padding:16px 0;color:#516453;font-size:12px}
+.shelf-index .search-label{margin:0;flex:0 1 340px;font-size:12px}
+.shelf-index select,.shelf-index input{display:block;height:40px;padding:0 12px;margin-top:7px;background:#fff9;color:#304938;border:1px solid #64765c38;border-radius:7px;font-size:14px}
+.shelf-index output{margin-left:auto;line-height:40px}
+.book-grid .book-cover{background:linear-gradient(90deg,#13241840,transparent 4%,#11291426 6%,#ffffff0a 9%,transparent 56%,#0001),var(--cover);box-shadow:2px 1px #e5dcc8,4px 2px #faf5eb,5px 3px #a79d86,7px 10px 16px #25341d22}
+.book-cover small:first-child{letter-spacing:.19em;border-bottom:1px solid #f2d9a978;padding-bottom:9px;color:#fff1d2}
+.reader.night{background:#192422;color:#e6e3d7;color-scheme:dark}
+.reader.night :is(.reader-toolbar,.reading-controls,.reader-hint,.reading-scroll,.reading-text,h2,#saveState){color:#e5e1d4;background:#192422}
+.reader.night :is(button,select,input){color:#ebeadc;background:#31423c;border-color:#788d804d}
+.reader.night button:hover,.reader.night #paperMode{background:#e2cf9f;color:#25372e}
+.reader.night button:disabled{opacity:.55}
+@media(max-width:560px){.shelf-index .search-label{flex:1 0 100%}.shelf-index label{flex:1}.shelf-index :is(input,select){width:100%;max-width:none}.shelf-index output:not(:empty){flex-basis:100%;line-height:1.5}}
+
+/* Keep the document viewport independent of the floating controls. */
+.reader-dock{
+  --ink:#243f36;--sheet:rgba(252,250,244,.96);--line:#334b3826;--wash:#405d4810;
+  position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  z-index:2;width:max-content;max-width:calc(100% - 24px);color:var(--ink);
+}
+.night .reader-dock{--ink:#f0e6cf;--sheet:rgba(29,44,40,.97);--line:#ede7d42e;--wash:#ffffff12}
+.reader .reader-dock :is(.reader-toolbar,.reading-controls,#restoreReader){
+  background:var(--sheet);color:var(--ink);backdrop-filter:blur(15px);
+  border:1px solid var(--line);border-radius:17px;box-shadow:0 6px 24px #172f2521,0 1px 4px #213e3212;
+}
+.reader-dock .reader-toolbar{flex-wrap:nowrap;padding:5px;gap:3px}
+.reader-dock svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.reader .reader-dock button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 11px;color:var(--ink);background:transparent;border:0;border-radius:11px;font-size:13px;white-space:nowrap}
+.reader .reader-dock button:is(:hover,[aria-expanded=true],[aria-pressed=true]){background:var(--wash);color:var(--ink)}
+.reader-dock :focus-visible{outline:2px solid #b49053;outline-offset:-2px}
+.reader .reader-dock h2{flex:none;width:clamp(94px,18vw,258px);min-width:0;padding:0 14px 0 3px;border-right:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none;color:inherit;font:15px/1.65 Georgia,"Songti SC",serif}
+.reader-dock #readingPanel{position:absolute;bottom:calc(100% + 9px);right:0;width:min(380px,100vw - 24px);max-height:calc(100dvh - 110px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr);padding:16px;gap:10px}
+.reader-group,#pdfPageLabel{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.reader-dock #pdfPageLabel{justify-content:space-between;width:100%}
+.reader-dock #pdfPageLabel label{font-size:13px;color:inherit}
+.reader-dock #fontControl{width:100%;padding:6px}
+.reader-dock #fontSize{flex:1;accent-color:#8b7952}
+.reader-dock #chapterSelect{flex:1;min-width:0}
+.reader .reader-group button{background:var(--wash)}
+.reader .reader-group :is(#saveBookmark,#saveProgress){background:#345646;color:#fff}
+.reader .reader-dock .reader-hint{color:inherit;opacity:.8;text-align:left;font:12px/1.7 system-ui;margin:0;background:none}
+.reader-dock #readingClock{border-top:1px solid var(--line);border-radius:0;font-size:12px;white-space:normal}
+.reader-dock #saveState{display:none}
+.reader-dock #saveState:not(:empty){display:block;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(340px,90vw);padding:7px 12px;border-radius:10px;background:var(--sheet);color:var(--ink);font-size:12px;box-shadow:0 2px 12px #0001;pointer-events:none}
+.reader-dock:has(#readingPanel:not([hidden])) #saveState:not(:empty){position:static;transform:none;margin:4px auto 0}
+.reader-dock:has(#readerBar[hidden]){left:auto;right:16px;transform:none}
+.reader-dock:has(#readerBar[hidden]) #saveState:not(:empty){left:auto;right:0;transform:none}
+.reader .reading-text{padding-bottom:112px}
+body.reader-open #cloudEnvBadge{max-width:75px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;top:auto!important;bottom:0;border-radius:0 6px 0 0;left:0;right:auto!important;font-size:10px!important;padding:1px 5px!important}
+@media(max-width:600px){
+  .reader-dock{bottom:max(20px,env(safe-area-inset-bottom))}
+  .reader .reader-dock h2{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+  .reader .reader-dock button{padding:0 8px;font-size:12px;gap:4px}
+  .reader-dock #readingPanel{right:50%;transform:translateX(50%)}
+}
+@media(max-width:360px){.reader-dock :is(#readerTools,#openReadingNotes) svg{display:none}}
+
+.reader-dock:has(#readingPanel[hidden]) #saveState.saved{animation:reader-confirm 3s forwards}
+@keyframes reader-confirm{0%,82%{opacity:1}100%{opacity:0;visibility:hidden}}
+.reader-dock .reader-group button:disabled{opacity:.48}
+
+#readingPanel.contents>:not(#readerEntries){display:none}
+#readerEntries{display:grid;gap:3px}
+.reader #readerEntries button{text-align:left;justify-content:flex-start;white-space:normal;overflow-wrap:anywhere}
+.reader #readerEntries [aria-current]{background:var(--wash);font-weight:600}
+@media(max-width:430px){.reader-dock :is(#readerTools,#openReadingNotes) svg{display:none}.reader .reader-dock .reader-toolbar button{padding-inline:6px}}
+
+#readerEntries{display:block;font-size:13px}
+#jumpPdf{width:78px;padding:7px;border:1px solid var(--line);border-radius:6px}
+#pdfOutline{display:grid;max-height:45dvh;overflow:auto;margin:6px 0 12px;overscroll-behavior:contain}
+#pdfOutline small{margin-left:auto}
+#readerEntries>small,#outlineStatus{opacity:.77;line-height:1.6}
+
+.reader-dock:has(#syncChoice:not([hidden])) #saveState{display:none}
+#syncChoice{position:fixed;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(340px,90vw);border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--sheet);box-shadow:0 4px 18px #162b1a24;z-index:3}
+.reader-dock:has(#readerBar[hidden]) #syncChoice{left:auto;right:0;transform:none}
+#syncDetail{font-size:13px;margin:0 0 8px}
+.reader #syncChoice #takePosition{background:#345646;color:white}

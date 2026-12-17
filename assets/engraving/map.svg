@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 170" preserveAspectRatio="none">
+<g stroke="#336283" fill="none" stroke-width="1.15">
+<path opacity="0.5" d="M46 127L136 104"/>
+<path opacity="0.5" d="M136 104L214 41"/>
+<path opacity="0.5" d="M136 104L237 136"/>
+<path opacity="0.5" d="M136 104L313 89"/>
+<path opacity="0.5" d="M214 41L313 89"/>
+<path opacity="0.5" d="M214 41L389 24"/>
+<path opacity="0.5" d="M237 136L313 89"/>
+<path opacity="0.5" d="M237 136L426 134"/>
+<path opacity="0.5" d="M313 89L389 24"/>
+<path opacity="0.5" d="M313 89L426 134"/>
+<path opacity="0.5" d="M389 24L470 61"/>
+<path opacity="0.5" d="M426 134L470 61"/>
+<circle cx="46" cy="127" r="6" opacity="1" fill="#fff9ea"/>
+<circle cx="46" cy="127" r="12" opacity="0.4" fill="none"/>
+<circle cx="136" cy="104" r="6" opacity="1" fill="#fff9ea"/>
+<circle cx="136" cy="104" r="12" opacity="0.4" fill="none"/>
+<circle cx="214" cy="41" r="6" opacity="1" fill="#fff9ea"/>
+<circle cx="214" cy="41" r="12" opacity="0.4" fill="none"/>
+<circle cx="237" cy="136" r="6" opacity="1" fill="#fff9ea"/>
+<circle cx="237" cy="136" r="12" opacity="0.4" fill="none"/>
+<circle cx="313" cy="89" r="6" opacity="1" fill="#fff9ea"/>
+<circle cx="313" cy="89" r="12" opacity="0.4" fill="none"/>
+<circle cx="389" cy="24" r="6" opacity="1" fill="#fff9ea"/>
+<circle cx="389" cy="24" r="12" opacity="0.4" fill="none"/>
+<circle cx="426" cy="134" r="6" opacity="1" fill="#fff9ea"/>
+<circle cx="426" cy="134" r="12" opacity="0.4" fill="none"/>
+<circle cx="470" cy="61" r="6" opacity="1" fill="#fff9ea"/>
+<circle cx="470" cy="61" r="12" opacity="0.4" fill="none"/>
+<circle cx="313" cy="89" r="40" opacity="0.26" fill="none"/>
+<circle cx="313" cy="89" r="64" opacity="0.26" fill="none"/>
+<circle cx="313" cy="89" r="88" opacity="0.26" fill="none"/>
+</g></svg>

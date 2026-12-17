@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script>if (!location.hash && new URLSearchParams(location.search).get('portal') !== 'embedded' && !['code','error','provider'].some(key => new URLSearchParams(location.search).has(key))) location.replace("portal.html" + location.search);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知了 · 保持好奇，持续生长</title>
+<script src="assets/theme.js"></script>
+<script src="assets/share-navigation.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/learning-workspace.css?v=p21-1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<style>
+  :root {
+    --navy-900: #0a1f44;
+    --navy-800: #12295c;
+    --navy-700: #1b3a7a;
+    --navy-600: #2a4f9e;
+    --navy-500: #3b6fd4;
+    --accent: #2f6bff;
+    --blue-100: #e8efff;
+    --blue-50: #f3f7ff;
+    --ink: #1a2333;
+    --ink-2: #5b6472;
+    --ink-3: #8a93a3;
+    --line: #e5e9f2;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --ok: #16a34a;
+    --warn: #d97706;
+    --err: #dc2626;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 1px 3px rgba(10,31,68,.06), 0 6px 20px rgba(10,31,68,.05);
+    --shadow-lg: 0 10px 40px rgba(10,31,68,.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  input, textarea, select { font-family: inherit; font-size: 15px; }
+
+  /* ===== 布局 ===== */
+  .app { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 244px; flex-shrink: 0; background: var(--navy-900); color: #fff;
+    display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+  }
+  .brand { padding: 22px 20px 18px; display: flex; align-items: center; gap: 11px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .brand-logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #2f6bff, #6ea0ff); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #fff; }
+  .brand-name { font-size: 17px; font-weight: 700; letter-spacing: .3px; }
+  .brand-sub { font-size: 11px; color: rgba(255,255,255,.55); }
+  .nav { padding: 14px 12px; flex: 1; overflow-y: auto; }
+  .nav-item {
+    display: flex; align-items: center; gap: 11px; padding: 11px 14px; border-radius: 10px;
+    color: rgba(255,255,255,.72); font-size: 14.5px; cursor: pointer; margin-bottom: 4px;
+    transition: background .15s, color .15s; user-select: none;
+  }
+  .nav-item:hover { background: rgba(255,255,255,.06); color: #fff; }
+  .nav-item.active { background: var(--accent); color: #fff; font-weight: 600; }
+  .nav-item .ico { width: 20px; text-align: center; font-size: 16px; }
+  .sidebar-foot { padding: 16px; border-top: 1px solid rgba(255,255,255,.08); }
+
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    height: 60px; background: #fff; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 26px;
+    position: sticky; top: 0; z-index: 20;
+  }
+  .topbar-title { font-size: 17px; font-weight: 700; }
+  .user-box { display: flex; align-items: center; gap: 10px; }
+  .user-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--navy-600); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .user-name { font-size: 13.5px; color: var(--ink-2); max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .btn-ghost { background: transparent; border: 1px solid var(--line); color: var(--ink-2); padding: 7px 14px; border-radius: 8px; font-size: 13px; }
+  .btn-ghost:hover { background: var(--blue-50); color: var(--navy-600); }
+
+  .content { padding: 26px; max-width: 1100px; width: 100%; margin: 0 auto; }
+
+  /* ===== 通用组件 ===== */
+  .page { display: none; }
+  .page.active { display: block; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin-bottom: 18px; }
+  .card-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .stat { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+  .stat-label { font-size: 13px; color: var(--ink-3); }
+  .stat-value { font-size: 30px; font-weight: 800; color: var(--navy-700); margin-top: 6px; }
+  .stat-hint { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+  .tag-blue { background: var(--blue-100); color: var(--navy-600); }
+  .tag-green { background: #e7f6ec; color: var(--ok); }
+  .tag-amber { background: #fdf1dc; color: var(--warn); }
+  .tag-red { background: #fde8e8; color: var(--err); }
+  .tag-gray { background: #eef1f6; color: var(--ink-2); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    background: var(--accent); color: #fff; border: none; border-radius: 10px;
+    padding: 11px 20px; font-size: 14.5px; font-weight: 600; transition: opacity .15s, transform .05s;
+  }
+  .btn:hover { opacity: .92; }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-block { width: 100%; }
+  .btn-secondary { background: var(--blue-100); color: var(--navy-600); }
+  .btn-outline { background: #fff; color: var(--navy-600); border: 1.5px solid var(--navy-600); }
+
+  .input, .textarea, .select {
+    width: 100%; border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 14px;
+    background: #fff; color: var(--ink); outline: none; transition: border .15s;
+  }
+  .input:focus, .textarea:focus, .select:focus { border-color: var(--accent); }
+  /* 深色卡片上的下拉框：选项列表需用深色文字，避免白底白字不可见 */
+  #guidedSelect option { color: #1a1a2e; background: #fff; }
+  .textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+  .field { margin-bottom: 16px; }
+  .field-label { font-size: 13.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 7px; display: block; }
+  .field-hint { font-size: 12px; color: var(--ink-3); margin-top: 5px; }
+
+  .code-area { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 13.5px; }
+
+  .list-item { padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .list-item:last-child { border-bottom: none; }
+  .list-item .t { font-weight: 600; margin-bottom: 4px; }
+  .list-item .d { font-size: 13px; color: var(--ink-2); }
+  .list-item .meta { font-size: 12px; color: var(--ink-3); margin-top: 5px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+  .empty { text-align: center; padding: 48px 20px; color: var(--ink-3); }
+  .empty .big { font-size: 42px; margin-bottom: 10px; }
+
+  .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--navy-900); color: #fff; padding: 11px 22px; border-radius: 10px; font-size: 14px; z-index: 999; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .toast.show { opacity: 1; }
+  .toast.err { background: var(--err); }
+  .toast.ok { background: var(--ok); }
+
+  .spinner { width: 22px; height: 22px; border: 3px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 登录页 */
+  .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #0a1f44 0%, #12295c 45%, #1b3a7a 100%); padding: 20px; }
+  .login-card { background: #fff; border-radius: 20px; box-shadow: var(--shadow-lg); padding: 40px 36px; width: 100%; max-width: 420px; }
+  .login-logo { width: 58px; height: 58px; border-radius: 15px; background: linear-gradient(135deg, #2f6bff, #6ea0ff); color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+  .login-title { font-size: 22px; font-weight: 800; }
+  .login-sub { font-size: 13.5px; color: var(--ink-2); margin: 6px 0 24px; }
+  .divider { display: flex; align-items: center; gap: 12px; color: var(--ink-3); font-size: 12px; margin: 20px 0; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 代码块展示 */
+  pre.codeblock { background: #0f1c33; color: #dbe6ff; border-radius: 10px; padding: 16px; overflow-x: auto; font-family: Consolas, Menlo, monospace; font-size: 13px; line-height: 1.55; }
+
+  /* 诊断结果 */
+  .diag-section { margin-bottom: 18px; }
+  .diag-section h4 { font-size: 14.5px; font-weight: 700; color: var(--navy-700); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .issue-card { background: #fff7f0; border-left: 3px solid var(--warn); border-radius: 8px; padding: 12px 15px; margin-bottom: 10px; }
+  .issue-card.critical { background: #fdeaea; border-left-color: var(--err); }
+  .issue-card.info { background: var(--blue-50); border-left-color: var(--accent); }
+
+  .kb-pill { display: inline-block; background: var(--blue-100); color: var(--navy-600); border-radius: 6px; padding: 3px 9px; font-size: 12px; margin: 3px 3px 0 0; }
+
+  /* 三阶段引导式学习 */
+  .step-btn { transition: all .15s; }
+  .step-btn:hover { border-color: var(--accent) !important; background: var(--blue-50) !important; }
+
+  /* ===== 题库中心 ===== */
+  .bank-filter {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 16px; margin-bottom: 16px;
+  }
+  .bank-filter .input, .bank-filter .select { flex: 1; min-width: 120px; }
+  .bank-filter .search-wrap { flex: 1.6; min-width: 180px; position: relative; }
+  .bank-filter .search-wrap input { padding-right: 34px; }
+  .bank-filter .search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+  .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .cat-tab {
+    padding: 7px 16px; border-radius: 20px; border: 1.5px solid var(--line);
+    background: #fff; color: var(--ink-2); font-size: 13.5px; cursor: pointer;
+    transition: all .15s; white-space: nowrap;
+  }
+  .cat-tab:hover { border-color: var(--accent); color: var(--navy-600); }
+  .cat-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .bank-grid { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
+  .qcard {
+    background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 16px; cursor: pointer; transition: transform .12s, box-shadow .12s;
+    display: flex; flex-direction: column; gap: 10px;
+    text-decoration: none; color: inherit;
+  }
+  .qcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .qcard .qc-title { font-size: 15px; font-weight: 700; line-height: 1.4; }
+  .qcard .qc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .qcard .qc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+  .plat-badge {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600;
+    padding: 3px 10px; border-radius: 20px; color: #fff;
+  }
+  .lang-mini { font-size: 11px; color: var(--ink-3); background: var(--blue-50); border-radius: 6px; padding: 2px 7px; }
+  .go-link { font-size: 13px; color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .bank-tip {
+    background: var(--blue-50); border: 1px solid var(--blue-100); border-radius: 10px;
+    padding: 10px 14px; font-size: 13px; color: var(--ink-2); margin-bottom: 16px;
+  }
+  @media (max-width: 860px) {
+    .bank-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .bank-grid { grid-template-columns: 1fr; }
+  }
+
+  /* 响应式 */
+  @media (max-width: 860px) {
+    .sidebar { position: fixed; left: -260px; z-index: 100; transition: left .25s; box-shadow: var(--shadow-lg); }
+    .sidebar.open { left: 0; }
+    .sidebar-mask { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 99; display: none; }
+    .sidebar-mask.show { display: block; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+    .content { padding: 16px; }
+    .topbar { padding: 0 16px; }
+    .menu-btn { display: flex !important; }
+  }
+  .menu-btn { display: none; width: 38px; height: 38px; border: none; background: var(--blue-50); border-radius: 9px; font-size: 18px; color: var(--navy-600); align-items: center; justify-content: center; }
+  @media (max-width: 560px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* ===== v2 · 聚焦学习工作台 ===== */
+  :root {
+    --accent: #2563eb;
+    --blue-100: #eaf1ff;
+    --blue-50: #f7f9fd;
+    --bg: #f8fafc;
+    --line: #e8edf5;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .035);
+    --shadow-lg: 0 12px 32px rgba(15, 23, 42, .10);
+  }
+  body { font-size: 14px; }
+  .sidebar { width: 220px; background: #111827; }
+  .brand { padding: 20px 18px 16px; }
+  .brand-logo { width: 34px; height: 34px; border-radius: 9px; font-size: 16px; background: var(--accent); }
+  .brand-name { font-size: 15px; }
+  .nav { padding: 12px 10px; }
+  .nav-item { padding: 9px 12px; border-radius: 8px; margin-bottom: 2px; font-size: 14px; }
+  .nav-item.active { background: #2563eb; }
+  .topbar { height: 58px; padding: 0 28px; }
+  .topbar-title { font-size: 16px; }
+  .content { max-width: 1160px; padding: 28px; }
+  .card, .stat { border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .card { padding: 20px; margin-bottom: 16px; }
+  .stat { padding: 17px; }
+  .stat-value { font-size: 27px; }
+  .btn { border-radius: 8px; padding: 10px 16px; font-size: 14px; }
+  .input, .textarea, .select { border-radius: 8px; }
+  .focus-card { background: #fff; border: 1px solid #dbe7ff; border-left: 4px solid var(--accent); }
+  .focus-layout { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .focus-kicker { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .05em; }
+  .focus-title { margin: 4px 0 5px; font-size: 18px; line-height: 1.4; }
+  .focus-copy { color: var(--ink-2); font-size: 13px; }
+  .focus-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  @media (max-width: 680px) {
+    .focus-layout { align-items: flex-start; flex-direction: column; gap: 14px; }
+    .focus-actions { width: 100%; }
+    .focus-actions .btn { flex: 1; }
+  }
+
+  /* 工作台布局：左侧导航、主内容和学习侧栏 */
+  :root { --bg:#f5f6f8; --ink:#1b2638; --ink-2:#657184; --line:#e6eaf0; --accent:#3867ed; }
+  .sidebar { width:226px; background:#fff; color:var(--ink); border-right:1px solid var(--line); box-shadow:none; }
+  .brand { padding:26px 20px; border-color:var(--line); }
+  .brand-logo { background:#243f81; }
+  .brand-sub { color:#919baa; }
+  .nav::before { content:'学习空间'; display:block; padding:8px 12px 12px; color:#a1aaba; font-size:11px; font-weight:700; letter-spacing:.08em; }
+  .nav-item { width:100%; border:0; background:transparent; text-align:left; color:#667386; font-family:inherit; }
+  .nav-item:hover { background:#f5f7fb; color:#26344d; }
+  .nav-item.active { background:#edf2ff; color:#315bd5; }
+  .sidebar-foot { border-color:var(--line); }
+  .topbar { background:rgba(245,246,248,.94); border-bottom:0; height:72px; }
+  .content { max-width:1400px; padding:12px 32px 40px; }
+  .card { border:1px solid var(--line); box-shadow:none; padding:24px; }
+  .card-title { font-size:15px; }
+  .dashboard-intro { grid-area:intro; display:flex; align-items:end; justify-content:space-between; gap:20px; padding:2px 0 8px; }
+  .dashboard-intro .eyebrow { color:#74819a; font-size:12px; font-weight:700; letter-spacing:.1em; }
+  .dashboard-intro h1 { margin:5px 0; font-size:26px; line-height:1.3; letter-spacing:-.03em; }
+  .dashboard-intro p { color:var(--ink-2); }
+  .dashboard-intro .intro-note { color:#8b96a7; font-size:12px; white-space:nowrap; }
+  #page-dashboard.active { display:grid; grid-template-columns:minmax(0, 1fr) minmax(260px, 320px); grid-template-areas:'intro intro' 'focus stats' 'path stats' 'path evidence' 'recent recent'; gap:18px; align-items:start; }
+  #page-dashboard > * { min-width:0; margin:0 !important; }
+  #page-dashboard .focus-card { grid-area:focus; background:#263d76; border:0; color:#fff; min-height:170px; display:flex; align-items:center; padding:30px; }
+  #page-dashboard .focus-card #dashFocus { width:100%; }
+  #page-dashboard .focus-kicker { color:#b9caff; }
+  #page-dashboard .focus-title { font-size:21px; }
+  #page-dashboard .focus-copy { color:#d3def7; }
+  #page-dashboard .focus-card .btn-secondary { background:rgba(255,255,255,.12); color:#fff; }
+  .dashboard-stats { grid-area:stats; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .dashboard-stats .stat { min-height:110px; padding:18px; }
+  .dashboard-stats .stat-value { color:#233f7e; }
+  .dashboard-path { grid-area:path; }
+  #studyGuides h3,.systems-guide h4 { margin:1em 0 .4em; }
+  #studyGuides ul,#studyGuides ol { padding-inline-start:1.6em; }
+  #studyGuides li,.systems-guide p { margin:.5em 0; line-height:1.65; }
+  .systems-guide { margin:1em 0; padding:1em; background:var(--blue-50); border-radius:10px; }
+  .systems-guide summary { cursor:pointer; font-weight:600; }
+  .dashboard-evidence { grid-area:evidence; color:var(--ink-2); font-size:13px; }
+  .dashboard-recent { grid-area:recent; }
+  #dashPath > div:last-child { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #dashPath > div:last-child > * { min-width:0; }
+  .workspace-heading { margin:0 0 20px; }
+  .workspace-heading h1 { font-size:25px; line-height:1.3; margin-bottom:6px; }
+  .workspace-heading p { color:var(--ink-2); }
+  .workspace-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr); gap:18px; align-items:start; }
+  .workspace-grid > * { min-width:0; }
+  .workspace-aside { background:#eef2fa; border:0; }
+  .workspace-aside p { color:var(--ink-2); font-size:13px; margin-bottom:14px; }
+  .workspace-aside ol { padding-left:20px; color:#526078; font-size:13px; }
+  .workspace-aside li { padding:5px 0; }
+  #page-practice.active { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,.7fr); gap:18px; align-items:start; }
+  #page-practice > * { min-width:0; margin:0; }
+  #page-practice .practice-heading, #guidedStageCard, #practiceDetail { grid-column:1 / -1; }
+  #page-practice .practice-list-card { grid-column:1; grid-row:2 / span 3; }
+  #page-practice .guided-card, #wrongBookCard, #page-practice .external-card { grid-column:2; }
+  #page-practice .external-card { grid-row:auto; }
+  .empty { padding:30px 15px; }
+  .empty .big { font-size:28px; }
+  :focus-visible { outline:3px solid #93adff; outline-offset:3px; }
+  @media (max-width:860px) {
+    .sidebar { left:-250px; }
+    .topbar { padding:0 16px; height:60px; }
+    .content { padding:16px; }
+    #page-dashboard.active { grid-template-columns:1fr; grid-template-areas:'intro' 'focus' 'stats' 'path' 'evidence' 'recent'; }
+    .workspace-grid { grid-template-columns:1fr; }
+  }
+  @media (max-width:680px) {
+    .dashboard-intro .intro-note { display:none; }
+    .dashboard-intro h1 { font-size:23px; }
+    #page-dashboard .focus-card { padding:24px; }
+    #dashPath > div:last-child { grid-template-columns:1fr; }
+    #page-practice.active { display:block; }
+    #page-practice > * { margin-bottom:16px; }
+    .dashboard-stats { grid-template-columns:1fr 1fr; }
+  }
+
+  .path-encouragement { margin:7px 0 0; color:#286647; font-size:12px; line-height:1.6; }
+  .completion-message { margin:0 auto 14px; padding:14px 18px; max-width:540px; border:1px solid #cfe5d7; border-radius:10px; background:#f2fbf5; color:#276344; }
+  .completion-message p { margin-top:5px; font-size:13px; line-height:1.7; }
+
+  /* 学习工作台视觉细化 */
+  :root { --bg:#f4f6fa; --ink:#18253b; --ink-2:#596a80; --line:#e2e8f1; --accent:#315fe4; }
+  .sidebar { background:#fff; }
+  .brand-logo { background:linear-gradient(145deg,#214895,#4878ed); box-shadow:0 5px 12px rgba(49,95,228,.2); }
+  .nav-item { min-height:42px; transition:background .18s,color .18s,transform .18s; }
+  .nav-item:hover { transform:translateX(2px); }
+  .nav-item.active { box-shadow:inset 3px 0 #315fe4; }
+  .nav-link { text-decoration:none; }
+  .nav-external { margin-left:auto; color:#9aa8bc; }
+  .topbar { background:rgba(244,246,250,.94); backdrop-filter:blur(12px); }
+  .card, .stat { border-color:#e1e8f1; box-shadow:0 3px 12px rgba(30,53,91,.035); }
+  .card-title { color:#1c2c46; font-size:16px; }
+  .btn { transition:background .18s,box-shadow .18s,transform .18s; }
+  .btn:hover { box-shadow:0 5px 14px rgba(49,95,228,.16); }
+  .input:focus, .textarea:focus, .select:focus { box-shadow:0 0 0 3px rgba(49,95,228,.12); }
+  #page-dashboard.active { grid-template-areas:'intro intro' 'focus stats' 'demo stats' 'path evidence' 'recent recent'; }
+  .dashboard-intro { padding:8px 0 12px; }
+  .dashboard-intro h1 { font-size:28px; }
+  #page-dashboard .focus-card { background:linear-gradient(120deg,#213c79,#315caa); box-shadow:0 12px 25px rgba(34,63,126,.17); }
+  .demo-card { grid-area:demo; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px 24px; }
+  .demo-card .card-title { margin:3px 0 4px; }
+  .demo-card p { color:var(--ink-2); font-size:13px; }
+  .demo-kicker { color:#315fe4; font-size:12px; font-weight:700; }
+  .demo-card .btn { flex-shrink:0; }
+  .dashboard-stats .stat { position:relative; overflow:hidden; }
+  .dashboard-stats .stat::after { content:''; position:absolute; right:0; top:0; width:38px; height:3px; background:#dce7ff; border-radius:0 0 0 4px; }
+  .dashboard-path .select { max-width:320px; }
+  .workspace-aside { border:1px solid #dfe8f7; }
+  .empty { background:#f8faff; border:1px dashed #dbe4f1; border-radius:10px; color:#687a91; }
+  @media (max-width:860px) {
+    #page-dashboard.active { grid-template-areas:'intro' 'focus' 'demo' 'stats' 'path' 'evidence' 'recent'; }
+  }
+  @media (max-width:560px) {
+    .content { padding:14px; }
+    .card { padding:18px; }
+    .demo-card { align-items:flex-start; flex-direction:column; gap:14px; }
+    .demo-card .btn { width:100%; }
+    .dashboard-intro h1 { font-size:23px; }
+    .dashboard-stats .stat { min-height:100px; padding:15px; }
+    .user-name { max-width:72px; }
+  }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+  /* 字体与背景：保持阅读区域清晰，装饰只出现在页面底层 */
+  body {
+    font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 15px; line-height: 1.75; letter-spacing: .015em;
+    background: #f2f5fa;
+  }
+  .main { background: radial-gradient(ellipse at 88% 4%, rgba(196,215,250,.45), transparent 34%), radial-gradient(ellipse at 5% 38%, rgba(220,232,245,.5), transparent 38%), #f2f5fa; }
+  .sidebar { background: #fbfcff; border-color: #e1e8f1; }
+  .topbar { background: rgba(244,247,252,.88); border-bottom: 1px solid rgba(220,229,242,.75); }
+  .brand-name, .topbar-title, .card-title { letter-spacing: .01em; }
+  .nav-item { font-size: 14px; letter-spacing: .02em; line-height: 1.5; }
+  .dashboard-intro h1, .workspace-heading h1 { letter-spacing: .025em; line-height: 1.4; font-weight: 700; }
+  .dashboard-intro p, .workspace-heading p { line-height: 1.8; }
+  .dashboard-intro .eyebrow { letter-spacing: .12em; }
+  .card, .stat { background: #fff; border-color: #e2eaf4; box-shadow: 0 6px 24px rgba(45,70,110,.055); }
+  .card-title { font-size: 16px; line-height: 1.5; margin-bottom: 16px; }
+  .stat-label, .stat-hint { color: #65758b; line-height: 1.6; }
+  .stat-value { letter-spacing: .01em; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .focus-title { line-height: 1.45; letter-spacing: .02em; }
+  .focus-copy, .demo-card p, .dashboard-evidence, .workspace-aside p, .workspace-aside ol { font-size: 13.5px; line-height: 1.8; }
+  .btn, .btn-ghost, .input, .textarea, .select { letter-spacing: .015em; }
+  .field-label { line-height: 1.6; }
+  #studyGuides li, .systems-guide p { line-height: 1.85; }
+  .code-area, pre.codeblock { letter-spacing: normal; }
+  @media (max-width: 560px) {
+    body { font-size: 14px; }
+    .dashboard-intro h1 { line-height: 1.45; }
+    .main { background: radial-gradient(ellipse at 90% 0%, rgba(196,215,250,.4), transparent 38%), #f2f5fa; }
+  }
+[data-topic-route] progress {width:100%;height:8px;accent-color:var(--accent)}
+[data-topic-route] ol {list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:12px 0}
+[data-topic-route] li {padding:12px;background:var(--blue-50);border-radius:8px;line-height:1.65}
+[data-topic-route] summary,[data-topic-route] label {cursor:pointer}
+[data-topic-route] details {margin-top:6px}
+  .checklist-login-prompt { margin: 12px 0; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: #274680; background: #eef4ff; border: 1px solid #d4e3ff; border-radius: 10px; font-size: 13px; }
+  .checklist-login-prompt[hidden] { display: none; }
+#page-notes .notes-heading { margin: 18px 0 24px; }
+#page-notes h1 { margin: 0 0 6px; font-size: 26px; line-height:1.3; }
+.notes-heading p { color:var(--ink-2); font-size:14px; margin:0; }
+.notes-layout { display:grid; grid-template-columns:minmax(250px, 320px) minmax(0,1fr); gap:20px; align-items:start; }
+.notes-layout .card { min-width:0; margin:0; padding:24px; }
+.notes-layout h2 { font-size:17px; line-height:1.4; margin:0 0 20px; }
+.notes-layout label { display:block; font-size:13px; font-weight:600; margin:16px 0 7px; }
+.notes-layout .input, .notes-layout .select, .notes-layout .textarea { width:100%; max-width:100%; }
+.notes-layout fieldset { border:1px solid var(--line); min-inline-size:0; }
+.notes-layout textarea { min-height:280px; resize:vertical; }
+.notes-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+.notes-actions button { margin:0; }
+#noteList { display:grid; gap:8px; margin-top:20px; font-size:13px; color:var(--ink-2); }
+#noteList button { width:100%; text-align:left; overflow-wrap:anywhere; }
+#noteStatus { min-height:1.5em; font-size:13px; color:var(--ink-2); margin:10px 0 0; }
+#noteEditor details { margin-top:20px; padding-top:16px; border-top:1px solid var(--line); font-size:13px; color:var(--ink-2); }
+#noteEditor summary { cursor:pointer; color:var(--ink); font-weight:600; }
+#noteEditor details p { margin:12px 0 0; line-height:1.6; }
+#noteObsidian { margin-top:12px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media (max-width:850px) { .notes-layout { grid-template-columns:1fr; } .notes-layout textarea { min-height:220px; } #page-notes .notes-heading { margin-top:4px; } }
+
+</style>
+<link rel="stylesheet" href="assets/workspace.css">
+<link rel="stylesheet" href="assets/zhiliao-ui.css?v=2">
+<link rel="stylesheet" href="assets/knowledge-explorer.css?v=p2-1">
+<link rel="stylesheet" href="assets/theme-gateway.css?v=1">
+<link rel="stylesheet" href="assets/workspace-bridge.css?v=3">
+<link rel="stylesheet" href="assets/comfort.css?v=2">
+<link rel="stylesheet" href="assets/learning-detail.css?v=1">
+<link rel="stylesheet" href="assets/practice-workspace.css?v=2">
+<link rel="stylesheet" href="assets/practice-records.css?v=1">
+<link rel="stylesheet" href="assets/bank-check-transition.css?v=1">
+<link rel="stylesheet" href="assets/growth-report.css?v=p4e-effect-1">
+<link rel="stylesheet" href="assets/personal-archive.css?v=memory-1">
+<link rel="stylesheet" href="assets/memory-space.css?v=memory-2">
+<link rel="stylesheet" href="assets/chapters.css?v=motion-3">
+</head>
+<body>
+
+<!-- 顶部提示 -->
+<div class="toast" id="toast"></div>
+
+<!-- 登录页 -->
+<div id="loginPage" class="login-wrap" style="display:none;">
+  <div class="login-card">
+    <div class="login-logo">知</div>
+    <div class="login-title">欢迎来到知了</div>
+    <div class="login-sub">从理解一个问题开始，建立自己的知识世界。</div>
+
+    <div class="login-methods" role="group" aria-label="登录方式" style="display:flex;gap:8px;margin-bottom:18px;">
+      <button type="button" class="btn btn-secondary" id="loginOtpMode" aria-pressed="true">验证码登录</button>
+      <button type="button" class="btn btn-outline" id="loginPasswordMode" aria-pressed="false">密码登录</button>
+    </div>
+    <div class="field">
+      <label class="field-label">手机号</label>
+      <input class="input" id="loginPhone" placeholder="请输入 11 位手机号" maxlength="11" inputmode="numeric">
+    </div>
+    <div class="field" id="loginOtpFields">
+      <label class="field-label" for="loginCode">验证码</label>
+      <div style="display:flex;gap:10px;">
+        <input class="input" id="loginCode" placeholder="请输入验证码" maxlength="6" inputmode="numeric">
+        <button class="btn btn-secondary" id="sendCodeBtn" style="white-space:nowrap;">获取验证码</button>
+      </div>
+    </div>
+    <div id="loginPasswordFields" hidden>
+      <div class="field"><label class="field-label" for="loginPassword">密码</label><input class="input" id="loginPassword" type="password" autocomplete="current-password"></div>
+      <p style="font-size:13px;color:var(--ink-2);margin:0 0 14px;">仅适用于已设置密码的账号。忘记密码或尚未设置密码时，请使用验证码登录。</p>
+    </div>
+    <div id="registerPasswordFields" hidden>
+      <div class="field"><label class="field-label" for="registerPassword">设置密码（选填，仅新账号）</label><input class="input" id="registerPassword" type="password" autocomplete="new-password"></div>
+      <p style="font-size:13px;color:var(--ink-2);margin:0 0 14px;">设置后可使用密码登录；目前不支持通过手机号找回密码，请妥善保管。</p>
+    </div>
+    <button class="btn btn-block" id="loginBtn">登录 / 注册</button>
+    <div class="divider">或</div>
+    <button class="btn btn-block btn-outline" id="wbLoginBtn">使用 WorkBuddy 登录</button>
+    <button class="btn btn-block" id="guestBtn" style="background:transparent;color:var(--accent);border:none;margin-top:10px;font-size:14px;">跳过登录，游客体验 →</button>
+    <div id="loginErr" style="color:var(--err);font-size:13px;margin-top:14px;min-height:18px;"></div>
+  </div>
+</div>
+
+<!-- 主应用 -->
+<div class="app" id="app" style="display:none;">
+  <div class="sidebar-mask" id="sidebarMask"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">知</div>
+      <div>
+        <div class="brand-name">知了 <small>ZHILIAO</small></div>
+        <div class="brand-sub">保持好奇，持续生长</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <button class="nav-item active" data-page="dashboard"><span class="ico" aria-hidden="true">⌂</span><span class="nav-label">学习首页</span></button>
+      <div class="nav-section">01 / 学习与实践</div><button class="nav-item" data-page="experiment"><span class="ico" aria-hidden="true">▤</span><span class="nav-label">实验任务解析</span></button>
+      <button class="nav-item" data-page="diagnose"><span class="ico" aria-hidden="true">⌘</span><span class="nav-label">代码诊断</span></button>
+      <button class="nav-item" data-page="knowledge"><span class="ico" aria-hidden="true">▧</span><span class="nav-label">错误知识学习</span></button>
+      <button class="nav-item" data-page="practice"><span class="ico" aria-hidden="true">✎</span><span class="nav-label">针对性练习</span></button>
+      <button class="nav-item" data-page="bank"><span class="ico" aria-hidden="true">▦</span><span class="nav-label">题库中心</span></button>
+      <div class="nav-section">02 / 我的积累</div><button class="nav-item" data-page="notes"><span class="ico" aria-hidden="true">▤</span><span class="nav-label">笔记中心</span></button>
+      <button class="nav-item" data-page="history"><span class="ico" aria-hidden="true">◷</span><span class="nav-label">学习记录</span></button>
+      <button class="nav-item" data-page="settings"><span class="ico" aria-hidden="true">⚙</span><span class="nav-label">设置</span></button>
+      <button class="nav-item" data-page="debug"><span class="ico" aria-hidden="true">⌁</span><span class="nav-label">编译与内存调试</span></button>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="btn-ghost" id="logoutBtn" style="width:100%;">退出登录</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="bridge-bar"><a class="bridge-brand" href="zhiliao-prototype.html">知了 <small>ZHILIAO</small></a><nav class="bridge-nav" aria-label="顶部导航"><a class="bridge-home" href="zhiliao-prototype.html">首页</a><button data-go="dashboard">学习首页</button><details><summary>学习空间</summary><div><button data-go="experiment">实验任务解析</button><button data-go="diagnose">代码诊断</button><button data-go="knowledge">错误知识学习</button><button data-go="debug">编译与内存调试</button></div></details><details><summary>练习</summary><div><button data-go="practice">针对性练习</button><button data-go="bank">题库中心</button></div></details><button data-go="notes">笔记</button><button data-go="history">学习记录</button></nav><details class="bridge-mobile-menu"><summary>全部功能</summary><div><button data-go="dashboard">学习首页</button><button data-go="experiment">实验任务解析</button><button data-go="diagnose">代码诊断</button><button data-go="knowledge">错误知识学习</button><button data-go="practice">针对性练习</button><button data-go="bank">题库中心</button><button data-go="debug">编译与内存调试</button><button data-go="notes">笔记中心</button><button data-go="history">学习记录</button><button data-go="settings">设置</button></div></details><button class="bridge-search-toggle" aria-expanded="false" aria-controls="bridgeSearch">搜索</button><button data-go="settings" class="bridge-settings">设置</button><button class="bridge-account" type="button">登录 / 退出</button><a class="bridge-return-mobile" href="zhiliao-prototype.html">首页</a><div class="bridge-search" id="bridgeSearch" hidden><div class="search-heading"><label for="bridgeQuery">查找页面</label><button type="button" class="search-close" id="bridgeSearchClose" aria-label="关闭搜索">×</button></div><input id="bridgeQuery" type="text" autocomplete="off" placeholder="搜索调试、练习、笔记…"><div id="bridgeResults" aria-live="polite"></div></div></div>
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="menu-btn" id="menuBtn" aria-label="打开导航菜单" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="折叠侧边栏" aria-expanded="true" aria-controls="sidebar">☰</button><nav class="breadcrumb" aria-label="当前位置"><button id="breadcrumbHome" type="button">学习空间</button><span aria-hidden="true">/</span><span class="topbar-title" id="pageTitle" aria-current="page">学习首页</span></nav>
+      </div>
+      <div class="user-box">
+        <button class="btn-ghost" id="topLoginBtn" style="display:none;">登录</button>
+        <div class="user-avatar" id="userAvatar">?</div>
+        <div class="user-name" id="userName"></div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- 首页仪表盘 -->
+      <div class="page active" id="page-dashboard">
+        <section class="dashboard-intro theme-gateway" aria-labelledby="gatewayTitle">
+          <div class="gateway-edition"><span>知了 / 一个持续生长的学习空间</span><span>STAY CURIOUS. KEEP GROWING.</span></div>
+          <div class="gateway-scene">
+            <svg class="gateway-lines" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true"><path d="M500 215 C360 215 320 290 175 340"/><path d="M500 215 L500 340"/><path d="M500 215 C640 215 680 290 825 340"/><circle cx="500" cy="215" r="110"/><circle cx="500" cy="215" r="145"/></svg>
+            <div class="gateway-center"><span class="gateway-kicker">从一个“不懂”，开始。</span><h1 id="gatewayTitle">好奇，是理解<br><em>世界的开始。</em></h1><p id="gatewayMessage" aria-live="polite">不必急着得到答案，给理解一点时间。</p></div>
+            <nav class="gateway-portals" aria-label="选择学习空间">
+              <a href="#/knowledge" class="gateway-portal" data-space="knowledge" data-message="沿着一个问题，发现知识之间的联系。"><span class="portal-number">01 / EXPLORE</span><strong>去探索 <span aria-hidden="true">↗</span></strong><span>从知识的联系里，找到新的问题。</span></a>
+              <a href="#/debug" class="gateway-portal" data-space="debug" data-message="允许试错，让每一次运行帮助你理解。"><span class="portal-number">02 / PRACTICE</span><strong>动手试试 <span aria-hidden="true">↗</span></strong><span>让代码运行，让抽象变得可见。</span></a>
+              <a href="#/notes" class="gateway-portal" data-space="notes" data-message="不必写得完整，先留下此刻的想法。"><span class="portal-number">03 / REFLECT</span><strong>留下思考 <span aria-hidden="true">↗</span></strong><span>记录疑问，也记录理解发生的时刻。</span></a>
+            </nav>
+          </div>
+          <div class="gateway-bottom"><a class="editorial-link" href="#learning-path">回到我的学习路径 ↓</a><details class="gateway-care"><summary>今天想慢一点？</summary><div><p>可以只读一个知识点，也可以先把困惑记下来。这里没有需要赶上的倒计时。</p><a href="#/notes" data-space="notes">写下一个困惑 →</a><span>需要休息时，就让这一页等一会儿。</span></div></details></div>
+        </section>
+        <section class="card demo-card" aria-label="首次体验"><div><span class="demo-kicker">第一次使用？</span><div class="card-title">从一个 C 语言循环案例开始</div><p>诊断循环问题，理解原因，再通过调试和练习巩固。</p></div><button class="btn btn-outline" id="startDemo">体验案例 <span aria-hidden="true">→</span></button></section>
+        <section class="card focus-card" aria-label="今日学习建议">
+          <div id="dashFocus" aria-live="polite">正在准备学习建议…</div>
+        </section>
+        <div class="dashboard-stats">
+          <div class="stat"><div class="stat-label">我的实验</div><div class="stat-value" id="statExp">0</div><div class="stat-hint">已创建实验任务</div></div>
+          <div class="stat"><div class="stat-label">代码诊断</div><div class="stat-value" id="statDiag">0</div><div class="stat-hint">累计诊断次数</div></div>
+          <div class="stat"><div class="stat-label">作答次数</div><div class="stat-value" id="statDone">—</div><div class="stat-hint" id="statDoneHint">站内练习提交记录</div></div>
+          <div class="stat"><div class="stat-label">正确率</div><div class="stat-value" id="statAcc">—</div><div class="stat-hint" id="statAccHint">仅统计已判定作答</div></div>
+        </div>
+        <div style="grid-column:1 / -1"><p id="dashboardDataStatus" role="status"></p>
+        <button type="button" id="dashboardReload" class="btn btn-outline">重新读取学习数据</button></div>
+
+        <div class="card dashboard-path" id="learning-path">
+          <div class="card-title">编程语言学习路径</div>
+          <div class="field"><label class="field-label" for="pathLanguage">选择学习语言</label><select class="select" id="pathLanguage"></select></div>
+          <div id="cRoute"><h3>C 知识点学习路径</h3>
+          <div id="dashPath"></div>
+          <div id="dashWeak"></div></div>
+<section data-topic-route="cpp" hidden><h3>C++ 知识点学习路径</h3><p class="topic-count" role="status"></p><ol><li>编译与输入输出·读取姓名</li><li>类型与表达式·比较整数和浮点除法</li><li>条件与循环·累计成绩</li><li>函数与引用·交换两个整数</li><li>字符串与容器·保存联系人</li><li>迭代器与算法·按姓名排序</li><li>类与构造器·定义联系人</li><li>对象生命周期·观察构造与析构</li><li>文件流·处理读取失败</li><li>通讯录项目·验证重启后能查询</li></ol></section>
+<section data-topic-route="python" hidden><h3>Python 知识点学习路径</h3><p class="topic-count" role="status"></p><ol><li>解释器与变量·运行换算脚本</li><li>字符串·清理空白字符</li><li>条件与循环·跳过空行</li><li>函数·封装文本清理逻辑</li><li>列表·提取前五项</li><li>字典与集合·统计不同词的数量</li><li>排序·按词频排列</li><li>文件与异常·处理不存在的路径</li><li>模块与测试·检查大小写和重复词</li><li>词频报告·从文件输出前五名</li></ol></section>
+<section data-topic-route="java" hidden><h3>Java 知识点学习路径</h3><p class="topic-count" role="status"></p><ol><li>JDK 与入口·运行 main</li><li>类型与输入·读取编号</li><li>分支与循环·显示借阅菜单</li><li>方法·封装查找逻辑</li><li>类与构造器·创建图书对象</li><li>封装·限制重复借出</li><li>泛型与 List·保存书目</li><li>Map·按编号查询</li><li>文件与异常·恢复书目</li><li>借阅清单·验证借出与归还</li></ol></section>
+<section data-topic-route="javascript" hidden><h3>JavaScript 知识点学习路径</h3><p class="topic-count" role="status"></p><ol><li>变量与控制台·保存任务标题</li><li>表达式与条件·检查空输入</li><li>函数与作用域·封装校验逻辑</li><li>数组·过滤已完成任务</li><li>对象·记录任务状态</li><li>DOM·渲染任务列表</li><li>表单与事件·添加任务</li><li>JSON 与本地存储·刷新后恢复</li><li>调试·检查连续删除</li><li>待办清单·验证增删与勾选</li></ol></section>
+<div id="studyGuides">
+<p id="guideProgress" role="status"></p><button id="checklistReload" class="btn btn-outline">重新读取账号进度</button><div id="checklistLoginPrompt" class="checklist-login-prompt" role="status" hidden><span>请先登录，才能读取账号进度。游客进度仍保存在此浏览器。</span><button type="button" class="btn btn-secondary" id="checklistGoLogin">去登录</button></div>
+<label class="field-label" for="guideSearch">查找学习资源</label>
+<input class="input" id="guideSearch" type="search" placeholder="输入主题、书名或课程名，例如 SQLite">
+<label class="field-label" for="guideScope">资源范围</label>
+<select class="select" id="guideScope"><option value="">当前语言</option><option value="all">全部语言和进阶项目</option></select>
+<label class="field-label" for="guideStage">学习阶段</label>
+<select class="select" id="guideStage"><option value="">全部阶段</option><option>入门</option><option>基础</option><option>进阶</option><option>项目</option></select>
+<div id="guideMatches" hidden><p role="status"></p><ul></ul></div>
+<section data-guide="c"><h3>从入门到小项目</h3><ol><li>编译 main 并读取整数</li><li>用函数和循环累加成绩</li><li>用数组、指针传递一组成绩</li><li>写成绩统计器，从文件读取数据并处理空文件</li></ol><h3>配套学习资源</h3><ul><li>教程 · <a href="https://wangdoc.com/clang/" target="_blank" rel="noopener noreferrer">网道 C 语言教程 ↗</a><br>中文，按流程控制、数组、指针的顺序读</li><li>视频 · <a href="https://cs50.harvard.edu/x/weeks/1/" target="_blank" rel="noopener noreferrer">哈佛 CS50x · C ↗</a><br>英文，跟做第一周的循环示例</li><li>书籍 · <a href="https://beej.us/guide/bgc/" target="_blank" rel="noopener noreferrer">Beej’s Guide to C Programming ↗</a><br>英文在线书，做项目时读文件操作章节</li></ul></section>
+<section data-guide="cpp" hidden><h3>从入门到小项目</h3><ol><li>用 cin、cout 和 string 读写姓名</li><li>用 vector 管理联系人并排序</li><li>用类封装联系人，用引用传参</li><li>写命令行通讯录，验证保存后能重新载入</li></ol><h3>配套学习资源</h3><ul><li>教程 · <a href="https://www.learncpp.com/" target="_blank" rel="noopener noreferrer">LearnCpp ↗</a><br>英文，从配置编译器读到函数和容器</li><li>视频 · <a href="https://see.stanford.edu/Course/CS106B" target="_blank" rel="noopener noreferrer">斯坦福 CS106B ↗</a><br>英文进阶课，有容器基础后看递归与数据结构</li><li>书籍 · <a href="https://www.stroustrup.com/programming.html" target="_blank" rel="noopener noreferrer">Programming: Principles and Practice Using C++ ↗</a><br>英文，第 3 版作者书页，按章节做程序设计练习</li></ul></section>
+<section data-guide="python" hidden><h3>从入门到小项目</h3><ol><li>运行脚本并写一个温度换算函数</li><li>用列表和字典统计词频</li><li>从文件读文本，处理异常</li><li>生成词频前五名报告，用空文本和重复词测试</li></ol><h3>配套学习资源</h3><ul><li>教程 · <a href="https://docs.python.org/zh-cn/3/tutorial/" target="_blank" rel="noopener noreferrer">Python 官方教程 ↗</a><br>中文，有编程基础后读数据结构与异常章节</li><li>视频 · <a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener noreferrer">哈佛 CS50P ↗</a><br>英文，零基础从 Functions, Variables 开始</li><li>书籍 · <a href="https://automatetheboringstuff.com/" target="_blank" rel="noopener noreferrer">Automate the Boring Stuff with Python ↗</a><br>英文在线书，选读字符串与文件章节</li></ul></section>
+<section data-guide="java" hidden><h3>从入门到小项目</h3><ol><li>用 JDK 编译并运行第一个类</li><li>用构造器和方法描述一本书</li><li>用集合存储图书并按编号查找</li><li>写借阅清单，验证重复借出和归还</li></ol><h3>配套学习资源</h3><ul><li>教程 · <a href="https://dev.java/learn/" target="_blank" rel="noopener noreferrer">Dev.java ↗</a><br>英文，从 Your First Steps 读到对象和集合</li><li>视频 · <a href="https://see.stanford.edu/Course/CS106A" target="_blank" rel="noopener noreferrer">斯坦福 CS106A ↗</a><br>英文经典课，用 Java 练习拆解问题，环境配置参考 Dev.java</li><li>书籍 · <a href="https://math.hws.edu/javanotes/" target="_blank" rel="noopener noreferrer">Introduction to Programming Using Java ↗</a><br>英文在线书，先做方法、对象和集合的章末练习</li></ul></section>
+<section data-guide="javascript" hidden><h3>从入门到小项目</h3><ol><li>在浏览器控制台用函数计算总价</li><li>用数组和对象保存任务</li><li>用 HTML 表单、DOM 和事件新增任务</li><li>写待办清单，用 localStorage 在刷新后恢复列表</li></ol><h3>配套学习资源</h3><ul><li>教程 · <a href="https://developer.mozilla.org/zh-CN/docs/Learn_web_development" target="_blank" rel="noopener noreferrer">MDN 学习 Web 开发 ↗</a><br>中文，从 HTML 基础进入 JavaScript 与事件</li><li>视频 · <a href="https://cs50.harvard.edu/web/weeks/5/" target="_blank" rel="noopener noreferrer">哈佛 CS50 Web · JavaScript ↗</a><br>英文，有 HTML 基础后跟做页面交互</li><li>书籍 · <a href="https://eloquentjavascript.net/" target="_blank" rel="noopener noreferrer">Eloquent JavaScript ↗</a><br>英文在线书，先读函数与数据结构，再读浏览器事件</li></ul></section>
+</div>
+<details class="systems-guide"><summary>学完语言之后 · 计算机基础与项目</summary><p>会写一个小程序后即可开始。想给项目保存数据，可以先做数据库应用；想理解程序怎样运行，可以从计算机组成接着学操作系统。</p><h4>数据结构与算法</h4><p>会用函数和集合后，读栈、队列和散列表。先做一个支持撤销操作的文本编辑器，再用连续撤销和空栈测试。</p><a href="https://opendatastructures.org/" target="_blank" rel="noopener noreferrer">Open Data Structures · 在线教材 ↗</a>
+<h4>计算机组成</h4><p>从二进制和布尔逻辑开始。按课程从基本逻辑门做到加法器和 ALU，运行随项目提供的测试脚本，观察标志位变化。</p><a href="https://www.nand2tetris.org/course" target="_blank" rel="noopener noreferrer">Nand2Tetris · 项目与测试材料 ↗</a>
+<h4>操作系统</h4><p>会写循环和队列后，先读进程与调度。用熟悉的语言模拟时间片轮转，输入三个不同运行时长的任务，手算并核对完成顺序。</p><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener noreferrer">OSTEP · 操作系统教材 ↗</a>
+<h4>计算机网络</h4><p>理解字节流和基本 I/O 后，先在本机做一个回显客户端与服务端。确认连续发送两条消息、断开再连接都能工作。熟悉 C++ 后可进阶到课程实验。</p><a href="https://cs144.github.io/" target="_blank" rel="noopener noreferrer">斯坦福 CS144 · 网络课程 ↗</a>
+<h4>数据库应用</h4><p>会写一个命令行程序即可开始。用 SQLite 给借阅清单建图书、读者和借阅三张表，用 JOIN 查询未还清单，用事务完成归还并测试回滚。</p><a href="https://www.sqlite.org/cli.html" target="_blank" rel="noopener noreferrer">SQLite · 命令行与示例 ↗</a>
+<h4>数据库内部实现</h4><p>熟悉 C++、数据结构和基本 SQL 后再开始。先做一个有容量上限的缓存，用已知访问序列测试淘汰结果，再对照课程理解缓冲池和索引。</p><a href="https://15445.courses.cs.cmu.edu/" target="_blank" rel="noopener noreferrer">CMU 15-445 · 数据库系统课程 ↗</a></details>
+          <div id="languageRoute" hidden></div>
+
+        </div>
+
+        <div class="card dashboard-evidence">
+          <div class="card-title">能力证据与成长报告</div>
+          <div id="dashEvidence" aria-live="polite">正在读取练习记录…</div>
+        </div>
+
+        <div class="grid grid-2 dashboard-recent">
+          <div class="card">
+            <div class="card-title">最近实验</div>
+            <div id="dashExp"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">待完成练习</div>
+            <div id="dashPractice"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 实验任务解析 -->
+      <div class="page" id="page-experiment">
+        <div class="workspace-heading"><span class="section-label">01 / UNDERSTAND THE TASK</span><h1>理解实验要求</h1><p>把题目拆解成清晰的目标和步骤，再开始编写代码。</p></div>
+        <div class="workspace-grid"><div>
+        <div class="card">
+          <div class="card-title">从题目开始</div><p class="experiment-intro">填写实验要求，梳理目标与实现步骤。</p>
+          <p style="color:var(--ink-2);font-size:13.5px;margin-bottom:16px;background:var(--blue-50);padding:10px 14px;border-radius:8px;">粘贴<strong>实验题目要求</strong>，系统将整理任务目标、知识点和验收标准。也可以先填入示例。</p>
+          <div class="field">
+            <label class="field-label">实验名称</label>
+            <input class="input" id="expTitle" placeholder="例如：实验一 · 顺序结构与选择结构">
+          </div>
+          <div class="field">
+            <label class="field-label">实验要求</label>
+            <textarea class="textarea" id="expReq" placeholder="粘贴你的实验要求或题目描述……"></textarea>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn" id="expParseBtn">开始解析</button>
+            <button class="btn btn-outline" id="expFillDemo">填入示例</button>
+            <button class="btn btn-secondary" id="expBreakdownBtn">题意拆解</button>
+          </div>
+        </div>
+        <div class="card" id="expBreakdownCard" style="display:none;">
+          <div class="card-title">题意拆解</div>
+          <div id="expBreakdown"></div>
+        </div>
+        <div class="card" id="expResultCard" style="display:none;">
+          <div class="card-title">解析结果</div>
+          <div id="expResult"></div>
+        </div>
+        </div><aside class="card workspace-aside"><div class="card-title">如何开始</div><p>将完整题目贴入左侧，信息越完整，拆解越容易理解。</p><ol><li>填写实验名称与要求</li><li>查看任务目标和实现步骤</li><li>根据验收标准检查结果</li></ol></aside></div>
+      </div>
+
+      <!-- 代码诊断 -->
+      <div class="page" id="page-diagnose">
+        <div class="workspace-heading"><h1>代码诊断</h1><p>发现代码中的问题，理解原因，再动手修复。</p></div>
+        <div class="workspace-grid"><div>
+        <div class="card">
+          <div class="card-title">粘贴代码进行诊断</div>
+          <div class="field">
+            <label class="field-label">语言</label>
+            <select class="select" id="diagLang">
+              <option value="c">C</option>
+              <option value="cpp">C++</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label">代码</label>
+            <div class="code-editor" id="diagnoseEditor"><div class="code-lines" aria-hidden="true"></div><div class="code-surface"><pre class="code-highlight" aria-hidden="true"><code></code></pre><textarea class="textarea code-area" id="diagCode" aria-label="代码" placeholder="在此粘贴你的 C / C++ 代码……" spellcheck="false" style="min-height:220px;"></textarea></div></div>
+          </div>
+          <button class="btn" id="diagBtn">开始诊断</button> <button class="btn btn-outline" id="diagDemo">载入循环案例</button>
+        </div>
+        <div class="card" id="diagResultCard" style="display:none;">
+          <div class="card-title">诊断结果</div>
+          <div id="diagResult"></div>
+        </div>
+        </div><aside class="card workspace-aside"><div class="card-title">诊断之后</div><p>建议按问题的严重程度逐项检查，先理解原因，再修改代码。</p><ol><li>选择语言并粘贴代码</li><li>查看诊断结果与知识点</li><li>通过推荐练习巩固</li></ol></aside></div>
+      </div>
+
+      <!-- 错误知识学习 -->
+      <div class="page" id="page-debug"><iframe id="debugWorkspace" title="编译与内存调试工作区" data-src="debug-lab.html?embedded=1&v=chapters-1"></iframe></div>
+      <div class="page" id="page-knowledge">
+<header class="editorial-heading"><span class="section-label">03 / KNOWLEDGE</span><h1>把错误，变成理解。</h1><p>从诊断中回看知识点，读懂原因与代码示例。</p></header>
+        <section class="knowledge-explorer" aria-labelledby="graphTitle"><div class="explorer-heading"><div><span class="section-label">KNOWLEDGE CONNECTIONS</span><h2 id="graphTitle">知识图谱</h2><p>选择节点查看详情；连线由先修知识指向后续知识。</p></div><button class="btn btn-outline" id="graphReplay">重播关系图</button></div><p class="graph-legend">实心 · 已较熟练　描边 · 当前关联　学习完成与练习评估分开记录</p><div class="graph-scroll"><div id="knowledgeMap" class="knowledge-map"></div></div><p id="graphStatus" role="status">正在读取知识关系…</p></section>
+        <div class="card">
+          <div class="card-title">常见错误知识点</div>
+          <p style="color:var(--ink-2);font-size:14px;margin-bottom:16px;">查看历史诊断中的错误、原因和示例。</p>
+          <div id="knowledgeList"></div>
+        </div>
+      </div>
+
+      <!-- 针对性练习 -->
+      <div class="page" id="page-practice">
+        <div class="workspace-heading practice-heading"><span class="section-label">02 / PRACTICE</span><h1>针对性练习</h1><p class="practice-intro">从诊断中发现问题，通过练习把理解变成自己的能力。</p></div>
+        <div class="card guided-card" style="background:linear-gradient(135deg,var(--navy-800),var(--navy-600));color:#fff;border:none;">
+          <div class="card-title" style="color:#fff;">三阶段引导式学习</div>
+          <p style="font-size:13.5px;color:rgba(255,255,255,.82);margin-bottom:16px;">不直接给答案，而是通过「思路描述 → 步骤组装 → 费曼讲解」三步引导你真正理解题目，而不是照抄答案。</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <select class="select" id="guidedSelect" style="flex:1;min-width:200px;border:none;background:rgba(255,255,255,.12);color:#fff;"></select>
+            <button class="btn" id="guidedStartBtn" style="background:#fff;color:var(--navy-600);">开始引导学习</button>
+          </div>
+        </div>
+        <div class="card" id="guidedStageCard" style="display:none;">
+          <div class="card-title" id="guidedStageTitle">引导式学习</div>
+          <div id="guidedStageBody"></div>
+        </div>
+        <div class="card practice-list-card">
+          <div class="card-title">️ 针对性练习</div>
+          <p style="color:var(--ink-2);font-size:14px;margin-bottom:14px;">根据你代码诊断出的薄弱知识点，自动匹配巩固练习；提交后由 AI 评估你的答案。</p>
+          <div id="practiceKpTags" style="margin-bottom:12px;"></div>
+          <div id="practiceList"></div>
+        </div>
+        <div class="card" id="wrongBookCard" style="display:none;">
+          <div class="card-title">错题本 <span class="tag tag-red" id="wrongCount" style="margin-left:4px;">0</span></div>
+          <p style="color:var(--ink-2);font-size:13px;margin-bottom:12px;">做错的题会自动进入这里，点击可重新练习，全部做对后自动移出。</p>
+          <div id="wrongBookList"></div><div id="externalWrongList"></div><div id="checkWrongList"></div>
+        </div>
+        <div class="card external-card">
+          <div class="card-title">多语言外部题目导航</div><p class="platform-intro">按语言与平台查找题目，在原平台打开并作答。</p>
+          <p style="color:var(--ink-2);font-size:13px;margin-bottom:12px;">按语言筛选外部平台（力扣 / 洛谷 / 牛客）的题目，点击后在<strong>新标签页</strong>打开原题。此入口为外部题目导航，站内 C 语言原创题作答与评分不受影响。</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <select aria-label="筛选编程语言" class="select" id="extLang" style="flex:1;min-width:140px;"></select>
+            <select aria-label="筛选题目平台" class="select" id="extPlatform" style="flex:1;min-width:140px;"></select>
+          </div>
+          <div id="extQuestionList"></div>
+        </div>
+        <div class="card" id="practiceDetail" style="display:none;">
+          <div class="card-title" id="practiceDetailTitle"></div>
+          <div id="practiceDetailBody"></div>
+        </div>
+      </div>
+
+      <!-- 题库中心 -->
+      <div class="page" id="page-bank">
+<header class="editorial-heading"><span class="section-label">02 / PROBLEM COLLECTION</span><h1>带着问题去练习。</h1><p>站内练习与外部题目索引，找到适合自己的下一题。</p></header>
+        <section class="card"><div class="card-title">站内题库与错题本</div>
+          <button class="btn" id="bankPractice">选择站内题作答</button>
+          <button class="btn btn-outline" id="bankMistakes">查看错题本</button>
+          <p>站内题提交评估后自动归集。外部原题可在下方登记原平台的判题结果。</p></section>
+        <div class="bank-tip">题库中心 · 外部题目导航。点击题目将在<strong>新标签页</strong>打开原平台（力扣 / 洛谷 / 牛客），当前页面保持不变。题目索引仅为导航入口，正文与作答均在原平台完成。</div>
+
+        <div class="bank-filter">
+          <select class="select" id="bankLang"><option value="">全部语言</option></select>
+          <select class="select" id="bankDiff"><option value="">全部难度</option></select>
+          <select class="select" id="bankPlatform"><option value="">全部平台</option></select>
+          <select class="select" id="bankKp"><option value="">全部知识点</option></select>
+          <div class="search-wrap">
+            <input class="input" id="bankSearch" placeholder="搜索题目名称…">
+
+          </div>
+        </div>
+
+        <div class="cat-tabs" id="bankTabs">
+          <button class="cat-tab active" data-platform="">全部</button>
+          <button class="cat-tab" data-platform="leetcode">力扣</button>
+          <button class="cat-tab" data-platform="luogu">洛谷</button>
+          <button class="cat-tab" data-platform="nowcoder">牛客</button>
+        </div>
+
+        <section class="card" id="luoguJudgePanel" hidden aria-labelledby="luoguJudgeTitle"><h3 id="luoguJudgeTitle">洛谷在线评测</h3><p id="luoguJudgeNotice" role="status"></p><p>服务尚未开通。请先前往原题作答；开通后才能在这里提交并接收判题结果。</p><p>此功能只处理从 CodeMentor 发起的新评测，不会同步洛谷账号以往的提交。</p><a class="btn btn-outline" id="luoguJudgeOriginal" target="_blank" rel="noopener noreferrer">打开洛谷原题 ↗</a> <button class="btn btn-secondary" type="button" id="luoguJudgeClose">关闭</button></section>
+        <section class="card" id="bankCheckPanel" hidden><form id="bankCheckForm"><h3 id="bankCheckTitle"></h3><label id="bankCheckPrompt" for="bankCheckAnswer"></label><input class="input" required inputmode="numeric" id="bankCheckAnswer"><button class="btn" type="submit">提交小测</button><p role="status" id="bankCheckFeedback"></p></form></section>
+        <div class="bank-grid" id="bankList"></div>
+      </div>
+
+      <div class="page" id="page-settings">
+        <div class="settings-heading"><span class="section-label">PREFERENCES</span><h1>设置</h1><p>选择适合你学习环境的显示方式，设置会保存在当前浏览器。</p></div>
+        <section class="appearance-section" aria-labelledby="appearanceTitle"><h2 id="appearanceTitle">主题</h2><p>跟随系统会自动适应设备的外观设置。</p><div class="theme-options" role="radiogroup" aria-label="选择主题">
+          <label class="theme-choice"><input type="radio" name="theme" value="light"><span class="theme-preview preview-light" aria-hidden="true"><i></i><b></b><b></b></span><span>亮色</span></label>
+          <label class="theme-choice"><input type="radio" name="theme" value="dark"><span class="theme-preview preview-dark" aria-hidden="true"><i></i><b></b><b></b></span><span>暗色</span></label>
+          <label class="theme-choice"><input type="radio" name="theme" value="system"><span class="theme-preview preview-system" aria-hidden="true"><i></i><b></b><b></b></span><span>跟随系统</span></label>
+        </div></section>
+        <section class="appearance-section interface-effects"><h2>界面效果</h2><label for="blurLevel">浮层背景模糊</label><select id="blurLevel" class="select"><option value="0">关闭模糊效果</option><option value="4">轻度模糊</option><option value="10">标准模糊</option><option value="16">柔和模糊</option></select><p>仅影响菜单和浮层，设置保存在当前浏览器。</p></section>
+        <section class="card model-settings" aria-labelledby="modelSettingsTitle">
+          <h2 id="modelSettingsTitle">AI 模型</h2>
+          <p>选择平台模型，或使用你自己的 OpenAI 兼容 API。请求内容会发送给所填写的服务商，可能产生服务商费用。</p>
+          <form id="modelSettingsForm" autocomplete="off">
+            <label for="modelMode">模型来源</label>
+            <select class="select" id="modelMode"><option value="platform">平台默认模型</option><option value="custom">自带 API</option></select>
+            <div id="customModelFields" hidden>
+              <label for="modelEndpoint">Chat Completions 完整 HTTPS 地址</label>
+              <input class="input" id="modelEndpoint" type="url" placeholder="https://服务商地址/v1/chat/completions" spellcheck="false">
+              <label for="modelId">模型 ID</label><input class="input" id="modelId" placeholder="填写服务商提供的模型 ID" spellcheck="false">
+              <label for="modelKey">API 密钥</label><input class="input" id="modelKey" type="password" autocomplete="off" spellcheck="false">
+              <p>密钥保存在当前浏览器标签页的会话存储中，刷新后可继续使用；关闭标签页后需重新输入。请确认地址属于你信任的服务商；服务商还需允许浏览器跨域请求。</p>
+            </div>
+            <div class="notes-actions"><button class="btn" type="submit">应用设置</button><button class="btn btn-outline" type="button" id="modelTest">测试连接</button></div>
+            <p id="modelStatus" role="status" aria-live="polite">当前使用平台默认模型。</p>
+          </form>
+        </section>
+      </div>
+
+      <!-- 学习记录 -->
+      <div class="page" id="page-notes">
+        <div class="notes-heading"><h1>笔记中心</h1><p>记录学习内容，随时查找和继续编辑。</p></div>
+        <div class="notes-layout"><section class="card notes-list" aria-labelledby="notesListTitle">
+          <h2 id="notesListTitle">我的笔记 <span id="noteCount"></span></h2>
+          <label for="noteSpace">保存位置</label>
+          <select class="select" id="noteSpace"><option value="local">本机笔记（此浏览器）</option><option value="account" disabled>账号笔记（请先登录）</option></select>
+          <label for="noteSearch">搜索标题或正文</label><input type="search" class="input" id="noteSearch">
+          <div class="notes-actions"><button class="btn" id="noteNew">新建笔记</button>
+          <button class="btn btn-outline" id="noteRefresh">刷新</button></div>
+          <div id="noteList"></div>
+        </section>
+        <fieldset class="card" id="noteEditor"><legend class="sr-only">笔记编辑器</legend>
+          <h2>编辑笔记</h2>
+          <label for="noteTitle">标题</label><input id="noteTitle" class="input" maxlength="120">
+          <label for="noteBody">正文</label><textarea id="noteBody" class="textarea" rows="9" maxlength="60000" placeholder="记录笔记，支持 Markdown"></textarea>
+          <p id="noteStatus" role="status" aria-live="polite"></p>
+          <div class="notes-actions"><button class="btn" id="noteSave">保存笔记</button>
+          <button class="btn btn-outline" id="noteDownload">导出 Markdown</button></div>
+          <details><summary>在 Obsidian 中新建副本</summary>
+          <label for="noteVault">库名（可选）</label><input class="input" id="noteVault" placeholder="留空使用最近打开的库">
+          <button class="btn btn-outline" id="noteObsidian">在 Obsidian 中创建副本</button>
+          <p>需安装 Obsidian。创建的是独立副本，之后的修改不会自动同步。长笔记可导出 Markdown 文件后放入库文件夹。</p></details>
+        </fieldset></div>
+      </div>
+      <div class="page" id="page-history">
+        <button type="button" id="historyReload" class="btn btn-outline">重新读取记录</button>
+        <button type="button" id="historyExportLocal" class="btn btn-outline" hidden>导出本机作答备份</button>
+<header class="editorial-heading"><span class="section-label">05 / LEARNING JOURNAL</span><h1>每一次理解，都有迹可循。</h1><p>回看自己的学习过程，发现问题，也记录进步。</p></header>
+        <section id="personalArchive" aria-label="个人学习档案"></section>
+        <p id="historyDataStatus" role="status"></p><section class="history-overview"><h2>学习时间线</h2><p>按时间查看诊断与练习；记录缺失时不会补造数据。</p><div id="historyTimeline" aria-live="polite"></div></section><section class="history-overview"><h2>知识点评估</h2><p>按近期作答和诊断计算，仅供参考；无分数的旧记录按正确或错误折算。</p><div id="historyMastery" aria-live="polite"></div></section><section class="history-overview"><h2>学习能力变化</h2><p>仅使用当前账号已有的站内练习记录重算历史评估；这不是正确率，也不是最终能力结论。</p><div id="historyTrend" aria-live="polite"></div></section>
+        <div class="grid grid-3" style="margin-bottom:18px;">
+          <div class="stat"><div class="stat-label">诊断记录</div><div class="stat-value" id="histDiag">0</div></div>
+          <div class="stat"><div class="stat-label">练习记录</div><div class="stat-value" id="histPractice">0</div></div>
+          <div class="stat"><div class="stat-label">涉及知识点</div><div class="stat-value" id="histKb">0</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">诊断历史</div>
+          <div id="histDiagList"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">练习记录</div>
+          <div id="histPracticeList"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">涉及的知识点</div>
+          <div id="histKbList"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="assets/rules.js"></script>
+<script src="assets/experiment-store.js"></script>
+<script src="assets/recommend.js"></script>
+<script src="assets/hints.js"></script>
+<script src="assets/kb-facts.js"></script>
+<script src="assets/question-bank.js"></script>
+<script src="assets/grader.js"></script>
+<script src="assets/knowledge-registry.js?v=p21-1"></script>
+<script src="assets/knowledge-graph.js"></script>
+<script src="assets/knowledge-center.js?v=1"></script>
+<script src="assets/mastery.js?v=center-1"></script>
+<script src="assets/mastery-trend.js?v=p1b-1"></script>
+<script src="assets/learning-data.js?v=p21-1"></script>
+<script src="assets/competency-model.js"></script>
+<script src="assets/progress-report.js"></script>
+<script src="assets/checklist-account.js"></script>
+<script src="assets/bank-checks.js"></script><script src="assets/cloud-config.js?v=env-switch-1"></script><script src="assets/notes.js?v=4"></script><script src="assets/model-settings.js?v=2"></script><script src="assets/cloud-client.js?v=p3f-1"></script><script src="assets/practice-model.js?v=1"></script><script src="assets/practice-data.js?v=1"></script><script src="assets/practice-workspace.js?v=motion-3"></script><script src="assets/app.js?v=p4e-plan-1"></script>
+<script src="assets/study-progress.js?v=p1a-1"></script>
+<script src="assets/zhiliao-motion.js?v=1"></script>
+<script src="assets/reading-notes.js?v=memory-1"></script>
+<script src="assets/knowledge-explorer.js?v=p4e-1"></script>
+<script src="assets/theme-gateway.js?v=1"></script>
+<script src="assets/workspace-bridge.js?v=4"></script>
+<script src="assets/comfort.js?v=1"></script>
+<script src="assets/focus-runtime.js?v=p5b-1"></script>
+<script src="assets/care-core.js?v=1"></script>
+<link rel="stylesheet" href="assets/reminder-coordinator.css?v=p5d-1">
+<script src="assets/reminder-preferences.js?v=p5d-1"></script>
+<script src="assets/reminder-coordinator.js?v=p5d-1"></script>
+<script src="assets/reminders.js?v=p5b-1"></script>
+<script src="assets/care.js?v=p5b-1"></script>
+<script src="assets/diagnose-editor.js?v=1"></script>
+<script src="assets/learning-catalog.js?v=p21-1"></script>
+<script src="assets/learning-model.js?v=1"></script>
+<script src="assets/learning-store.js?v=p4a-3"></script>
+<script src="assets/study-reminders.js?v=p5d-1"></script>
+<script src="assets/learning-workspace.js?v=p5c-1"></script>
+<script src="assets/reading-history.js?v=p3f-1"></script>
+<script src="assets/personal-archive-model.js?v=p4e-1"></script>
+<script src="assets/memory-events.js?v=memory-1"></script>
+<script src="assets/memory-scene.js?v=p4e-review-1"></script>
+<script src="assets/review-evidence.js?v=p4e-plan-1"></script>
+<script src="assets/review-outcomes.js?v=p4e-effect-2"></script>
+<script src="assets/archive-brain.js?v=p4e-effect-1"></script>
+<script src="assets/personal-archive-visuals.js?v=p4e-review-1"></script>
+<script src="assets/growth-evidence.js?v=p4e-review-1"></script>
+<script src="assets/growth-coach.js?v=p4e-2"></script>
+<script src="assets/growth-report.js?v=p5c-1"></script>
+<script src="assets/personal-archive.js?v=p5c-1"></script>
+<script src="assets/portal-workspace.js?v=p6b-1"></script>
+</body>
+</html>

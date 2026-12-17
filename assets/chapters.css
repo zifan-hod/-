@@ -1,0 +1,264 @@
+/* Chapter illustrations share the paper, sun and engraved lines of the portal.
+   Only decorative layers move. Forms, canvases and the reader retain their geometry. */
+:root {
+  --chapter-ink:#233f36; --chapter-paper:#fffdf6; --chapter-line:#38554324;
+  --chapter-tone:#24604e; --wash:#cde4d6; --sun:#e9a453;
+  --chapter-face:Georgia,"Songti SC","Noto Serif SC",SimSun,serif;
+}
+#page-bank,#page-practice {--chapter-tone:#8b5022;--wash:#f5dbb0;--sun:#e68d47}
+#page-knowledge {--chapter-tone:#285975;--wash:#c9e1eb;--sun:#d89650}
+.library-shell {--chapter-tone:#884d3d;--wash:#f5d8ca;--sun:#e98059}
+#page-history {--chapter-tone:#544e7c;--wash:#dcd9ef;--sun:#dfa456}
+html[data-theme=dark] :is(.page,.debug-page) {
+  --chapter-paper:#252e2b; --chapter-ink:#f5f2df;--chapter-line:#f6eece2e;
+  --chapter-tone:#d5e7ce;--wash:#374c45;--sun:#b18861;
+}
+#app .page:not(#page-debug) {min-width:0;max-width:1480px;margin-inline:auto}
+html:not([data-theme=dark]) #app .main .content {background:#f6f5ee}
+#app .page :is(.study-heading,.workspace-heading,.editorial-heading,.settings-heading,.notes-heading),
+body .library-shell .library-heading,body.debug-page .lab-hero {
+  position:relative;isolation:isolate;box-sizing:border-box;
+  width:100%;max-width:none;min-height:0;
+  margin:0 0 20px;padding:clamp(20px,2.3vw,34px) 33% clamp(20px,2.3vw,34px) clamp(18px,3vw,44px);
+  background:linear-gradient(105deg,var(--chapter-paper) 14%,var(--wash));
+  color:var(--chapter-ink);border:1px solid var(--chapter-line);border-radius:20px;
+  text-align:left;overflow:hidden;
+}
+:is(.page,.library-shell,.debug-page) :is(.study-heading,.workspace-heading,.editorial-heading,.settings-heading,.notes-heading,.library-heading,.lab-hero)::before {
+  content:"";position:absolute;inset:0 0 0 auto;width:41%;pointer-events:none;z-index:-1;
+  background:var(--engraving,url("engraving/learn.svg")) no-repeat right bottom / 100% 100%,
+    radial-gradient(circle at 65% 42%,var(--sun) 0 9%,transparent 9.3%);
+  mask-image:linear-gradient(90deg,transparent,#000 26%);
+}
+#page-bank,#page-practice {--engraving:url("engraving/practice.svg")}
+#page-knowledge {--engraving:url("engraving/map.svg")}
+.library-shell {--engraving:url("engraving/read.svg")}
+#page-history {--engraving:url("engraving/archive.svg")}
+#page-settings,#page-notes,.debug-page,#page-experiment,#page-diagnose {--engraving:url("engraving/tools.svg")}
+#app .page :is(.study-heading,.workspace-heading,.editorial-heading,.settings-heading,.notes-heading) h1,
+body .library-shell .library-heading h1,body.debug-page .lab-hero h1 {
+  font:500 clamp(25px,3vw,43px)/1.35 var(--chapter-face);letter-spacing:.035em;
+  color:var(--chapter-ink);margin:7px 0;max-width:none;text-wrap:balance;
+}
+#app .page :is(.study-heading,.workspace-heading,.editorial-heading,.settings-heading,.notes-heading)>p:last-child,
+.library-shell .library-heading p:last-child,.debug-page .lab-hero h1 span {
+  color:var(--chapter-ink);opacity:.83;margin:0;font-size:14px;line-height:1.8;
+}
+#app .page :is(.section-label,.study-eyebrow),.library-shell .library-heading .eyebrow,.debug-page .lab-kicker {
+  color:var(--chapter-tone);letter-spacing:.15em;font:500 11px/1.6 system-ui;margin:0;
+}
+#app .page :is(.btn,.select,.input),.library-shell :is(button,select,input):not(.book-cover) {border-radius:10px;min-height:39px}
+#app .page :is(button,a,input,select,textarea):focus-visible,.library-shell :focus-visible {
+  outline:2px solid var(--chapter-tone);outline-offset:3px;
+}
+#app .page :is(.workspace-grid,.notes-layout) {gap:clamp(14px,2vw,28px)}
+#app .page :is(.workspace-grid,.notes-layout) .card,
+#app #page-settings .appearance-section,.debug-page .native-workbench {
+  border-radius:16px;border:1px solid var(--chapter-line);padding:clamp(14px,2vw,28px);
+}
+#app .page .card-title {font-weight:550;letter-spacing:.035em}
+#app .page :is(.notes-list,.workspace-grid) :is(input,textarea):focus {box-shadow:0 0 0 5px #6b997815}
+#page-settings .theme-choice:has(input:checked) {box-shadow:0 0 0 2px var(--chapter-tone);border-radius:12px}
+/* I — catalogue and writing desk */
+#page-dashboard .learning-workspace {background:transparent;border:0;padding:0}
+#page-dashboard .study-sync {padding:0 2px;font-size:13px}
+#page-dashboard #studyMessage:empty {min-height:0;margin:0}
+#page-dashboard .study-section-title h2 {font:500 24px/1.5 var(--chapter-face)}
+#page-dashboard #studyCourses {display:grid;grid-template-columns:repeat(auto-fit,minmax(max(min(100%,345px),calc(50% - 8px)),1fr));gap:16px;border:0}
+#studyCourses .study-course-row:not([hidden]) {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;
+  border:1px solid var(--chapter-line);border-radius:16px;padding:20px;gap:17px;
+  align-items:end;background:var(--chapter-paper);box-shadow:inset 4px 0 #6b9880;
+}
+#studyCourses .study-course-row:nth-child(3n+2){box-shadow:inset 4px 0 #bf985b}
+#studyCourses .study-course-row:nth-child(3n){box-shadow:inset 4px 0 #7796ae}
+#studyCourses .study-course-row>div:first-child{grid-column:1/-1;align-self:start}
+#studyCourses .study-course-row h3{font:600 20px/1.5 var(--chapter-face)}
+#studyCourses .study-course-row p{font-size:13px}
+#studyCourses .study-course-row>button {grid-column:2;justify-self:end;background:var(--chapter-tone);color:var(--chapter-paper);border-radius:22px;min-height:40px;padding-inline:16px}
+#studyCourses .study-course-progress :is(span,small){font-size:12px}
+#studyCourses progress {accent-color:#497c65;height:8px}
+#page-dashboard .study-planning {gap:18px}
+#page-dashboard :is(.study-planning>section,.study-week,#studyTopic:not(:empty)){
+  padding:clamp(14px,2vw,26px);border-radius:16px;background:var(--chapter-paper);border:1px solid var(--chapter-line)
+}
+#page-dashboard .study-planning .study-section-title{margin-top:0}
+#page-dashboard .study-planning :is(label,input,button,select,summary){font-size:13px}
+#page-dashboard .study-content {max-width:68ch;font-size:16px;line-height:2.1}
+/* II — separate the local practice actions from external filters */
+#page-bank>.card:first-of-type,#page-practice .practice-list-card,#page-practice .external-card {
+  border:1px solid var(--chapter-line);background:var(--chapter-paper);border-radius:16px;padding:clamp(16px,2vw,26px)
+}
+#page-bank #bankPractice {background:var(--chapter-tone);color:var(--chapter-paper);margin:5px 8px 5px 0}
+#page-bank .bank-tip {border:0;border-inline-start:3px solid #bb8749;padding:8px 14px;margin:18px 0;font-size:13px;line-height:1.75}
+#page-bank .bank-filter {display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(180px,1.4fr);gap:10px}
+#page-bank .bank-filter>* ,#page-bank .bank-filter .input {min-width:0;width:100%;box-sizing:border-box}
+#page-bank .cat-tab.active {background:var(--wash);color:var(--chapter-ink);border-radius:20px}
+#page-bank #bankList {gap:14px}
+#page-bank #bankList>*:not(.empty){border-radius:14px;border-color:var(--chapter-line)}
+#page-practice .list-item {padding-block:17px;border-bottom:1px solid var(--chapter-line)}
+/* III — plotting paper, retaining the map's exact coordinate system */
+#page-knowledge .knowledge-explorer {border:1px solid var(--chapter-line);background:var(--chapter-paper);border-radius:18px;padding:clamp(12px,2vw,26px)}
+#page-knowledge .explorer-heading {flex-wrap:wrap;gap:10px}
+#page-knowledge .graph-scroll {border-radius:12px;background:radial-gradient(#7f9aaa44 .9px,transparent 1px) 0 0/18px 18px}
+#page-knowledge .knowledge-node.is-selected {box-shadow:0 0 0 5px #699eba30,0 8px 24px #244c6620}
+#page-knowledge .graph-legend {font-size:13px;line-height:1.8}
+/* IV — keep the full-screen reader independent of the shelf */
+body:has(.library-shell):not(.reader-open){background:#f7f4ed}
+body .library-shell {width:min(100%,1440px);margin:auto;padding:clamp(12px,2.2vw,32px);box-sizing:border-box}
+.library-heading .library-mark {position:absolute;right:7%;bottom:14%;font:32px var(--chapter-face);color:#fff4df;background:#9b4a36;padding:6px;border:3px double #fff4df;border-radius:6px;transform:rotate(5deg)}
+.library-shell .shelf-tools {padding:18px 0;gap:14px;flex-wrap:wrap}
+.library-shell .shelf-index {border:1px solid var(--chapter-line);border-radius:14px;background:var(--chapter-paper);padding:16px;gap:12px}
+.library-shell .book-grid{gap:clamp(16px,2.5vw,36px)}
+.library-shell .book-card .book-cover {
+  border-radius:3px 10px 10px 3px;background:linear-gradient(90deg,#0002,transparent 4%,#0003 5%,#fff2 6%,transparent 9%),var(--cover,#476450);
+  box-shadow:inset 0 -4px #0001,0 10px 14px -9px #3e2d1b88;
+}
+.library-shell .book-cover strong{font-family:var(--chapter-face);letter-spacing:.05em;line-height:1.6}
+.library-shell .book-card p {font-variant-numeric:tabular-nums;font-size:12px}
+/* V — a single band of indicators, then the timeline and report */
+#page-history #personalArchive:not(:empty){background:none;border:0;padding:0}
+#personalArchive .archive-ratios {padding:20px 6px;border-radius:18px;background:linear-gradient(120deg,var(--chapter-paper),color-mix(in srgb,var(--wash) 46%,var(--chapter-paper)));border:1px solid var(--chapter-line)}
+#personalArchive :is(.archive-trend,.growth-report,.archive-journal) {background:var(--chapter-paper);border:1px solid var(--chapter-line);border-radius:18px;padding:clamp(14px,2vw,28px);margin-block:22px;min-width:0}
+#personalArchive .archive-event {padding-block:17px}
+#personalArchive .archive-event time {color:var(--chapter-tone);font-variant-numeric:tabular-nums}
+#personalArchive .archive-filters {gap:10px;flex-wrap:wrap}
+@media(max-width:920px){
+ #page-bank .bank-filter{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page-bank .search-wrap{grid-column:1/-1}
+}
+@media(max-width:680px){
+ #app .page :is(.study-heading,.workspace-heading,.editorial-heading,.settings-heading,.notes-heading),
+ body .library-shell .library-heading,body.debug-page .lab-hero{padding:17px 16px 48px;border-radius:14px;margin-bottom:14px}
+ :is(.page,.library-shell,.debug-page) :is(.study-heading,.workspace-heading,.editorial-heading,.settings-heading,.notes-heading,.library-heading,.lab-hero)::before{width:62%;height:58px;inset:auto 0 0 auto}
+ .library-heading .library-mark{font-size:16px;bottom:6px}
+ #studyCourses .study-course-row:not([hidden]){padding:15px;gap:12px}
+ #studyCourses .study-course-row>button{padding-inline:10px}
+ #app .page :is(.btn,.select,.input),.library-shell :is(button,select,input):not(.book-cover){min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #app .page.active :is(.study-heading,.workspace-heading,.editorial-heading,.settings-heading,.notes-heading),.library-shell .library-heading,.debug-page .lab-hero {animation:chapter-arrive .38s ease-out}
+ #studyCourses .study-course-row,.library-shell .book-cover,#bankList>*:not(.empty),#app .theme-choice {transition:translate .22s,box-shadow .22s,border-color .22s}
+ @media(hover:hover){
+  #studyCourses .study-course-row:hover,#bankList>*:not(.empty):hover,#app .theme-choice:hover{translate:0 -3px;border-color:var(--chapter-tone)}
+  .library-shell .book-cover:hover{translate:0 -5px}
+ }
+}
+@keyframes chapter-arrive{from{opacity:.25;translate:0 7px}to{opacity:1;translate:0 0}}
+
+/* Short editorial stagger without changing the document scroll or focus. */
+@media(prefers-reduced-motion:no-preference){
+ #app .page.active {animation:none}
+ #app .page.active > :is(.workspace-grid,.notes-layout,.appearance-section,.knowledge-explorer,.practice-list-card,.bank-filter),
+ #page-dashboard.active .study-sync,.library-shell .shelf-tools {
+   animation:chapter-arrive .34s .055s backwards ease-out;
+ }
+ #page-dashboard.active #studyOverview,#page-bank.active #bankList,
+ #page-history.active .archive-ratios,.library-shell .shelf-index {
+   animation:chapter-arrive .38s .095s backwards ease-out;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #app .page.active {animation:none!important}
+}
+/* The embedded workspace has no fixed toolbar above the question list. */
+#app #page-bank .bank-filter {
+  position:static;inset:auto;z-index:auto;padding:14px;
+  background:var(--chapter-paper);border:1px solid var(--chapter-line);border-radius:15px;
+}
+#page-bank #bankList {grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+#page-bank #bankList>div:not(.empty){
+  min-width:0;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;
+  gap:9px;border:1px solid var(--chapter-line);background:var(--chapter-paper);
+  padding:0 18px 15px;box-sizing:border-box;
+}
+#bankList>div>a.qcard {
+  box-sizing:border-box;flex:0 0 100%;width:100%;min-width:0;
+  padding:18px 0 14px;margin:0 0 4px;overflow-wrap:anywhere;
+}
+#bankList>div>a.qcard:hover{transform:none;background:transparent!important}
+#bankList>div>a.qcard:hover .go-link{color:var(--chapter-tone);text-decoration:underline;text-underline-offset:4px}
+#bankList .qc-tags{flex-wrap:wrap;row-gap:6px}
+#bankList .qc-foot{gap:8px;flex-wrap:wrap}
+#page-bank #bankList>div:focus-within{border-color:var(--chapter-tone)}
+#page-bank #bankList>div>button{margin:0;max-width:100%;white-space:normal}
+@media(max-width:540px){
+ #app #page-bank .bank-filter{padding:9px;gap:8px}
+ #page-bank #bankList>div:not(.empty){padding-inline:12px}
+}
+
+/* Local exercise catalogue, separate from the external links below it. */
+#page-bank #practiceWorkspace{
+  background:none;border:0;padding:0;color:var(--chapter-ink);
+  container:records / inline-size;
+}
+#practiceWorkspace>header{
+  border-radius:18px;padding:20px clamp(16px,2.4vw,34px);
+  background:url(engraving/practice.svg) right bottom / 32% 100% no-repeat,
+    linear-gradient(105deg,var(--chapter-paper) 40%,var(--wash));
+  border:1px solid var(--chapter-line);padding-right:33%;
+}
+#practiceWorkspace .practice-eyebrow{color:var(--chapter-tone);margin:0;font:500 11px/1.5 system-ui}
+#practiceWorkspace h2{font:500 clamp(24px,2.2vw,34px)/1.35 var(--chapter-face);margin:7px 0}
+#practiceWorkspace>header p:last-child,#practiceWorkspace .practice-footnote,
+#practiceWorkspace #practiceRecordScope,#practiceWorkspace #practiceRecordsStatus:not(.is-error){
+  font-size:13px;line-height:1.6;color:var(--chapter-ink);margin-block:0
+}
+#practiceWorkspace>.practice-actions{margin:12px 0 4px}
+#practiceWorkspace .practice-filters{
+  display:grid;grid-template-columns:1.7fr 1.25fr .8fr 1fr;
+  gap:12px;border:1px solid var(--chapter-line);border-radius:14px;background:var(--chapter-paper);
+  margin-top:14px;padding:14px 18px;
+}
+#practiceWorkspace .practice-filters label{min-width:0;font-size:13px;color:var(--chapter-ink)}
+#practiceWorkspace .practice-filters :is(input,select){
+  width:100%;min-width:0;box-sizing:border-box;height:42px;font-size:14px;
+  border-radius:9px;color:var(--chapter-ink);background:var(--chapter-paper)
+}
+#practiceWorkspace #practiceRecordSummary{font-size:14px;color:var(--chapter-tone);margin:15px 0;font-variant-numeric:tabular-nums}
+#practiceRecordList{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+#practiceRecordList>p{grid-column:1/-1}
+#practiceRecordList .practice-record-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:start;
+  min-width:0;gap:12px;padding:18px;border:1px solid var(--chapter-line);
+  border-radius:16px;background:var(--chapter-paper);overflow-wrap:anywhere
+}
+#practiceRecordList .practice-record-title{
+  grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px;
+}
+#practiceRecordList h3{font:600 18px/1.5 var(--chapter-face)}
+#practiceRecordList .practice-record-title span{
+  font-size:12px;border-radius:20px;padding:4px 10px;color:var(--chapter-tone);
+  background:color-mix(in srgb,var(--wash) 55%,var(--chapter-paper))
+}
+#practiceRecordList .practice-record-row>p{
+  grid-column:1/-1;font-size:13px;line-height:1.7;color:var(--chapter-ink);margin:0;
+  padding-bottom:14px;border-bottom:1px solid var(--chapter-line)
+}
+#practiceRecordList button[data-practice-exercise]{
+  grid-column:1;justify-self:start;background:var(--chapter-tone);color:var(--chapter-paper);
+  font-size:13px;min-height:40px;padding:8px 15px;border-radius:10px
+}
+#practiceRecordList .practice-record-row>details{min-width:0;grid-column:2}
+#practiceRecordList .practice-record-row>details>summary{color:var(--chapter-tone);font-size:13px;padding:10px 0}
+#practiceRecordList .practice-record-row:has(>details[open]){grid-column:1/-1;border-color:var(--chapter-tone)}
+#practiceRecordList .practice-record-row>details[open]{grid-column:1/-1}
+#practiceRecordList .practice-attempt{min-width:0;max-width:100%;box-sizing:border-box}
+@container records (max-width:1140px){#practiceRecordList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container records (max-width:780px){
+ #practiceRecordList{grid-template-columns:1fr}
+ #practiceWorkspace .practice-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}
+ #practiceWorkspace>header{padding:16px 16px 46px;background-size:52% 46px,cover}
+}
+@container records (max-width:370px){
+ #practiceRecordList .practice-record-row>details{grid-column:1/-1}
+ #practiceRecordList .practice-record-row{padding:13px;gap:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #practiceRecordList article{transition:translate .22s,border-color .2s,box-shadow .2s}
+ #practiceRecordList article:is(:hover,:focus-within){translate:0 -2px;box-shadow:0 8px 20px #6c421111;border-color:var(--chapter-tone)}
+ #practiceRecordList details[open]>.practice-attempt{animation:chapter-arrive .28s ease-out}
+ #practiceRecordList article:nth-child(-n+6){animation:chapter-arrive .32s backwards}
+ #practiceRecordList article:nth-child(3n+2){animation-delay:55ms}
+ #practiceRecordList article:nth-child(3n){animation-delay:105ms}
+}
